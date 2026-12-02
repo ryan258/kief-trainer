@@ -1,0 +1,15 @@
+// Cloudflare Worker configuration for phone deployment.
+// IMPORTANT: Do NOT deploy until ACCESS_MODE is configured (for example Cloudflare Access
+// or `wrangler secret put ACCESS_MODE` + `TRAINER_PASSCODE`). Without ACCESS_MODE, AI routes return 403.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "character-trainer",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-02",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

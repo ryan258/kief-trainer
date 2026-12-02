@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "character-trainer/character.schema.json",
+  "title": "Trainer character",
+  "description": "One playable character. Every spell, feature, action, and companion action gets a stable id in `kit`; drills may only use those ids. Validated by worker/schema.js (a JSON Schema subset) plus cross-reference checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "summary", "edition", "level", "classes", "species", "background", "abilities", "saves", "proficiencyBonus", "skills", "traits", "combat", "resources", "kit", "companions", "personality", "goals", "partyGaps", "campaign", "rulings", "sources"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+    "edition": { "enum": ["2014", "2024"] },
+    "level": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "classes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "level"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "subclass": { "type": "string" },
+          "level": { "type": "integer", "minimum": 1, "maximum": 20 }
+        }
+      }
+    },
+    "species": { "type": "string", "minLength": 1 },
+    "background": { "type": "string", "minLength": 1 },
+    "abilities": { "$ref": "#/$defs/sixInts" },
+    "saves": { "$ref": "#/$defs/sixInts" },
+    "proficiencyBonus": { "type": "integer", "minimum": 2, "maximum": 6 },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "bonus"],
+        "properties": { "name": { "type": "string", "minLength": 1 }, "bonus": { "type": "integer" } }
+      }
+    },
+    "traits": { "$ref": "#/$defs/strings" },
+    "combat": {
+      "type": "object", "additionalProperties": false, "required": ["hp", "ac", "initiative", "speed"],
+      "properties": {
+        "hp": { "type": "integer", "minimum": 1 },
+        "ac": { "type": "integer", "minimum": 1 },
+        "initiative": { "type": "integer" },
+        "speed": { "type": "integer", "minimum": 0 },
+        "hitDice": { "type": "string" },
+        "notes": { "$ref": "#/$defs/strings" }
+      }
+    },
+    "spellcasting": {
+      "type": "object", "additionalProperties": false, "required": ["ability", "saveDC", "attack", "slots"],
+      "properties": {
+        "ability": { "enum": ["str", "dex", "con", "int", "wis", "cha"] },
+        "saveDC": { "type": "integer", "minimum": 1 },
+        "attack": { "type": "integer" },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["level", "max"],
+            "properties": { "level": { "type": "integer", "minimum": 1, "maximum": 9 }, "max": { "type": "integer", "minimum": 0, "maximum": 9 } }
+          }
+        },
+        "notes": { "$ref": "#/$defs/strings" }
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "name", "max", "recharge"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "minLength": 1 },
+          "max": { "type": "integer", "minimum": 0 },
+          "recharge": { "enum": ["short", "long", "special"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "kit": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "kind", "name", "casting", "summary"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z]+\\.[a-z0-9.-]+$" },
+          "kind": { "enum": ["cantrip", "spell", "feature", "metamagic", "action", "companion", "item"] },
+          "name": { "type": "string", "minLength": 1 },
+          "level": { "type": "integer", "minimum": 0, "maximum": 9 },
+          "casting": { "enum": ["action", "bonus", "reaction", "free", "minute", "hour", "special"] },
+          "concentration": { "type": "boolean" },
+          "ritual": { "type": "boolean" },
+          "freeUse": { "type": "string", "description": "Resource id that can pay for this spell instead of a slot." },
+          "costs": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["resource", "amount"],
+              "properties": { "resource": { "$ref": "#/$defs/id" }, "amount": { "type": "integer", "minimum": 1 } }
+            }
+          },
+          "companion": { "type": "string", "description": "Companion id for kind=companion." },
+          "spendsSlot": { "type": "integer", "minimum": 1, "maximum": 9, "description": "Expends a spell slot of this level (for example converting a slot into points)." },
+          "grantsSlot": { "type": "integer", "minimum": 1, "maximum": 9, "description": "Creates a spell slot of this level for the same answer." },
+          "gains": {
+            "type": "object", "additionalProperties": false, "required": ["resource", "amount"],
+            "properties": { "resource": { "$ref": "#/$defs/id" }, "amount": { "type": "integer", "minimum": 1 } }
+          },
+          "source": { "type": "string" },
+          "summary": { "type": "string", "minLength": 1, "maxLength": 600 }
+        }
+      }
+    },
+    "companions": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "name", "summary"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 },
+          "stats": { "$ref": "#/$defs/strings" },
+          "notes": { "$ref": "#/$defs/strings" }
+        }
+      }
+    },
+    "personality": {
+      "type": "object", "additionalProperties": false, "required": ["traits", "ideals", "bonds", "flaws"],
+      "properties": {
+        "traits": { "$ref": "#/$defs/strings" },
+        "ideals": { "$ref": "#/$defs/strings" },
+        "bonds": { "$ref": "#/$defs/strings" },
+        "flaws": { "$ref": "#/$defs/strings" },
+        "voice": { "$ref": "#/$defs/strings" },
+        "backstory": { "$ref": "#/$defs/strings" }
+      }
+    },
+    "goals": { "$ref": "#/$defs/strings" },
+    "partyGaps": { "$ref": "#/$defs/strings" },
+    "campaign": {
+      "type": "object", "additionalProperties": false, "required": ["name", "tone", "premise"],
+      "properties": {
+        "name": { "type": "string" },
+        "tone": { "type": "string" },
+        "premise": { "type": "string" }
+      }
+    },
+    "rulings": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "topic", "status", "text"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,59}$" },
+          "topic": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["confirmed", "guidance", "pending"] },
+          "text": { "type": "string", "minLength": 1, "maxLength": 1200 },
+          "triggers": {
+            "description": "Each inner list is a set of kit ids. An answer using every id in any set touches this ruling; pending rulings make it an 'ask your DM' call.",
+            "type": "array",
+            "items": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "nextLevel": {
+      "type": "object", "additionalProperties": false, "required": ["level", "gains", "choices", "limits"],
+      "properties": {
+        "level": { "type": "integer", "minimum": 2, "maximum": 20 },
+        "gains": { "$ref": "#/$defs/strings" },
+        "rules": { "$ref": "#/$defs/strings" },
+        "choices": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "kind", "name", "summary"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^levelup\\.[a-z0-9.-]+$" },
+              "kind": { "type": "string", "pattern": "^[a-z-]+$" },
+              "name": { "type": "string", "minLength": 1 },
+              "summary": { "type": "string", "minLength": 1, "maxLength": 400 }
+            }
+          }
+        },
+        "limits": {
+          "type": "object", "description": "Maximum picks per choice kind in one answer.",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "balances": {
+          "description": "For each pair, picks of `add` minus picks of `remove` must be between 0 and `net`.",
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["add", "remove", "net"],
+            "properties": { "add": { "type": "string" }, "remove": { "type": "string" }, "net": { "type": "integer", "minimum": 0 } }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+        "properties": { "path": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+    "strings": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 1200 } },
+    "sixInts": {
+      "type": "object", "additionalProperties": false, "required": ["str", "dex", "con", "int", "wis", "cha"],
+      "properties": {
+        "str": { "type": "integer" }, "dex": { "type": "integer" }, "con": { "type": "integer" },
+        "int": { "type": "integer" }, "wis": { "type": "integer" }, "cha": { "type": "integer" }
+      }
+    }
+  }
+}
