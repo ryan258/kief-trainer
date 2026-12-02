@@ -1,0 +1,1388 @@
+{
+  "schemaVersion": 1,
+  "id": "kief",
+  "name": "Kief Firelight",
+  "summary": "124-year-old tea-merchant Forest Gnome Draconic Sorcerer with a silent miniature cow, Mr. Big. Control, scouting, mobility, fall rescue, and Counterspell; no healing.",
+  "edition": "2024",
+  "level": 5,
+  "classes": [
+    {
+      "name": "Sorcerer",
+      "subclass": "Draconic Sorcery",
+      "level": 5
+    }
+  ],
+  "species": "Forest Gnome",
+  "background": "Sage",
+  "abilities": {
+    "str": 8,
+    "dex": 14,
+    "con": 18,
+    "int": 9,
+    "wis": 10,
+    "cha": 16
+  },
+  "saves": {
+    "str": -1,
+    "dex": 2,
+    "con": 7,
+    "int": -1,
+    "wis": 0,
+    "cha": 6
+  },
+  "proficiencyBonus": 3,
+  "skills": [
+    {
+      "name": "Arcana",
+      "bonus": 2
+    },
+    {
+      "name": "History",
+      "bonus": 2
+    },
+    {
+      "name": "Insight",
+      "bonus": 3
+    },
+    {
+      "name": "Persuasion",
+      "bonus": 6
+    },
+    {
+      "name": "Perception",
+      "bonus": 0
+    },
+    {
+      "name": "Investigation",
+      "bonus": -1
+    },
+    {
+      "name": "Stealth",
+      "bonus": 2
+    }
+  ],
+  "traits": [
+    "Small Humanoid; Darkvision 60 ft.",
+    "Gnomish Cunning: advantage on Intelligence, Wisdom, and Charisma saving throws.",
+    "Passive Perception 10, Insight 13, Investigation 9.",
+    "No elemental damage resistance at level 5.",
+    "No proficiency in Investigation, Nature, or Survival: ask the party to cover route-finding and close searches.",
+    "Languages: Common, Draconic, Gnomish."
+  ],
+  "combat": {
+    "hp": 47,
+    "ac": 15,
+    "initiative": 2,
+    "speed": 30,
+    "hitDice": "5d6",
+    "notes": [
+      "Shield raises AC to 20 until the start of his next turn.",
+      "Constitution save +7 for concentration."
+    ]
+  },
+  "spellcasting": {
+    "ability": "cha",
+    "saveDC": 14,
+    "attack": 6,
+    "slots": [
+      {
+        "level": 1,
+        "max": 4
+      },
+      {
+        "level": 2,
+        "max": 3
+      },
+      {
+        "level": 3,
+        "max": 2
+      }
+    ],
+    "notes": [
+      "Innate Sorcery: DC +1 and advantage on Sorcerer spell attacks for 1 minute.",
+      "Only one leveled spell slot per turn.",
+      "Sorcerers do not swap preparations after a rest; changes happen at level-up."
+    ]
+  },
+  "resources": [
+    {
+      "id": "sorcery-points",
+      "name": "Sorcery Points",
+      "max": 5,
+      "recharge": "long",
+      "notes": "Font of Magic. Never exceed the maximum."
+    },
+    {
+      "id": "innate-sorcery",
+      "name": "Innate Sorcery uses",
+      "max": 2,
+      "recharge": "long"
+    },
+    {
+      "id": "sorcerous-restoration",
+      "name": "Sorcerous Restoration",
+      "max": 1,
+      "recharge": "long",
+      "notes": "After a Short Rest, recover up to 2 spent SP once per Long Rest."
+    },
+    {
+      "id": "speak-with-animals-free",
+      "name": "Free Speak with Animals",
+      "max": 3,
+      "recharge": "long",
+      "notes": "Forest Gnome lineage casting."
+    },
+    {
+      "id": "find-familiar-free",
+      "name": "Free Find Familiar",
+      "max": 1,
+      "recharge": "long",
+      "notes": "Magic Initiate casting; still needs 10+ GP incense and the full casting time."
+    }
+  ],
+  "kit": [
+    {
+      "id": "cantrip.fire-bolt",
+      "kind": "cantrip",
+      "name": "Fire Bolt",
+      "level": 0,
+      "casting": "action",
+      "concentration": false,
+      "source": "Sorcerer",
+      "summary": "Action; 120 ft; Instantaneous. At level 5: 2d10 fire on a hit. An unattended flammable object ignites. Job: 2d10 fire; ranged damage, +6 to hit. Caution: A spell attack, not a saving throw."
+    },
+    {
+      "id": "cantrip.ray-of-frost",
+      "kind": "cantrip",
+      "name": "Ray of Frost",
+      "level": 0,
+      "casting": "action",
+      "concentration": false,
+      "source": "Sorcerer",
+      "summary": "Action; 60 ft; Instantaneous. At level 5: 2d8 cold on a hit; reduce Speed by 10 ft until the start of your next turn. Job: 2d8 cold; hit reduces target Speed by 10 feet until Kief's next turn. Caution: Track the speed reduction separately."
+    },
+    {
+      "id": "cantrip.elementalism",
+      "kind": "cantrip",
+      "name": "Elementalism",
+      "level": 0,
+      "casting": "action",
+      "concentration": false,
+      "source": "Sorcerer",
+      "summary": "Action; 30 ft; Instantaneous; sculpted shape lasts 1 hour; smoke scent and created water last 1 minute. Choose one effect: Air—breeze in a 5-foot cube, stirring cloth/dust/leaves or closing unheld doors/shutters. Earth—thin dust/sand over a 5-foot square, or one written word in dirt/sand. Fire—harmless embers and colored, scented smoke in a 5-foot cube; can light candles, torches, or lamps. Water—cool mist lightly dampens a 5-foot cube, or create 1 cup of clean water in an open container/on a surface (evaporates in 1 minute). Sculpt—existing dirt, sand, fire, smoke, mist, or water within a…"
+    },
+    {
+      "id": "cantrip.shape-water",
+      "kind": "cantrip",
+      "name": "Shape Water",
+      "level": 0,
+      "casting": "action",
+      "concentration": false,
+      "source": "Sorcerer",
+      "summary": "Action; 30 ft; Instantaneous movement; other effects last 1 hour. Choose one: move or redirect flow up to 5 feet (not enough force to deal damage); form simple shapes and animate them for 1 hour; uniformly change color or opacity for 1 hour; or freeze water with no creatures in it, unfreezing after 1 hour. Up to two non-instantaneous effects can be active; dismiss one as an Action. Job: Manipulate visible water/liquid within a 5-foot cube at 30 feet; DM approved liquids; no concentration. Caution: No concentration. Uses existing liquid, not creation. DM approval to affect liquids reported by…"
+    },
+    {
+      "id": "cantrip.prestidigitation",
+      "kind": "cantrip",
+      "name": "Prestidigitation",
+      "level": 0,
+      "casting": "action",
+      "concentration": false,
+      "source": "Sorcerer",
+      "summary": "Action; 10 ft; Up to 1 hour. Create a harmless sensation; light or snuff a small flame; clean or soil 1 cubic foot; warm, chill, or flavor 1 cubic foot for 1 hour; mark a surface for 1 hour; or make a palm-sized trinket or image until the end of your next turn. Up to three noninstant effects at once. Job: Tea temperature, clean clothes, small harmless flourishes. Caution: Flavor and presentation do not grant damage, healing, or a social success."
+    },
+    {
+      "id": "cantrip.minor-illusion",
+      "kind": "cantrip",
+      "name": "Minor Illusion",
+      "level": 0,
+      "casting": "action",
+      "concentration": false,
+      "source": "Forest Gnome",
+      "summary": "Action; 30 ft; 1 minute. Create a sound or stationary object image. The image supplies no sound, light, smell, or other senses. Physical interaction reveals an image; successful examination discerns the illusion. Recasting ends the previous one. Job: Sound or static object image for distractions and explanations. Caution: Forest Gnome source: Innate Sorcery does not raise this spell’s DC."
+    },
+    {
+      "id": "cantrip.mage-hand",
+      "kind": "cantrip",
+      "name": "Mage Hand",
+      "level": 0,
+      "casting": "action",
+      "concentration": false,
+      "source": "Magic Initiate",
+      "summary": "Action; 30 ft; 1 minute. Control it on casting and with later Magic actions: move up to 30 ft and manipulate objects, containers, or contents. Carry up to 10 lb. Ends if more than 30 ft away or recast. Job: Remote handling, within the spell's limits; not an attack or trap detector. Caution: Cannot attack, activate magic items, or lift more than 10 lb."
+    },
+    {
+      "id": "cantrip.mending",
+      "kind": "cantrip",
+      "name": "Mending",
+      "level": 0,
+      "casting": "minute",
+      "concentration": false,
+      "source": "Magic Initiate",
+      "summary": "1 minute; Touch; Instantaneous. Repair a single break or tear without leaving a trace. It can physically repair a magic item but does not restore its magic. Job: Repair small breaks; takes a minute and doesn't restore magical functions. Caution: Too slow for a single combat action; not a healing spell."
+    },
+    {
+      "id": "spell.shield",
+      "kind": "spell",
+      "name": "Shield",
+      "level": 1,
+      "casting": "reaction",
+      "concentration": false,
+      "source": "Sorcerer",
+      "summary": "Reaction: hit by an attack roll or targeted by Magic Missile; Self; Until the start of your next turn. Gain +5 AC, including against the triggering attack; take no damage from Magic Missile. Kief’s AC becomes 20. Job: Stay upright and preserve the control spell already helping everyone. Caution: At AC 15, it turns noncritical totals 15–19 into misses; a total of 20 still hits."
+    },
+    {
+      "id": "spell.feather-fall",
+      "kind": "spell",
+      "name": "Feather Fall",
+      "level": 1,
+      "casting": "reaction",
+      "concentration": false,
+      "source": "Sorcerer",
+      "summary": "Reaction: you or a creature you can see within 60 ft falls; 60 ft; 1 minute. Descent slows to 60 ft per round. Landing before the duration ends causes no falling damage and ends the spell for that creature. Job: Catch up to five falling creatures within 60 feet using a Reaction. Caution: Reserve a Reaction and slot. Subtle Spell can remove these components for 1 SP."
+    },
+    {
+      "id": "spell.detect-magic",
+      "kind": "spell",
+      "name": "Detect Magic",
+      "level": 1,
+      "casting": "action",
+      "concentration": true,
+      "ritual": true,
+      "source": "Sorcerer",
+      "summary": "Action or ritual (+10 minutes); Self; Concentration, up to 10 minutes. Sense magic nearby. A Magic action reveals an aura on visible magical creatures or objects and a school if an effect is a spell. Blocked by 1 ft of stone, dirt, or wood, 1 inch of metal, or thin lead. Job: Ritual investigation when time permits; detects magic, not every trap. Caution: Does not identify creature type, spell name, or every supernatural creature as an active magical effect."
+    },
+    {
+      "id": "spell.misty-step",
+      "kind": "spell",
+      "name": "Misty Step",
+      "level": 2,
+      "casting": "bonus",
+      "concentration": false,
+      "source": "Sorcerer",
+      "summary": "Bonus Action; Self; Instantaneous. Teleport to the chosen space. Job: Bonus Action escape to a visible space within 30 feet; self only. Caution: Spending a slot leaves no second spell slot to cast another spell on this turn."
+    },
+    {
+      "id": "spell.web",
+      "kind": "spell",
+      "name": "Web",
+      "level": 2,
+      "casting": "action",
+      "concentration": true,
+      "source": "Sorcerer",
+      "summary": "Action; 60 ft; Concentration, up to 1 hour. Webs are difficult terrain and lightly obscure. A failed save Restrains a creature while in the webs or until it breaks free: action, Strength (Athletics) vs spell DC. Unsupported webs collapse at the start of your next turn. A burning 5-ft cube clears in 1 round and deals 2d4 fire to a creature starting its turn in the fire. Job: Restrain enemies and create opportunities for allies' attacks. Caution: No immediate save just because it is cast. Careful Spell’s delayed/repeated-save interaction needs a table ruling; it never removes the terrain."
+    },
+    {
+      "id": "spell.invisibility",
+      "kind": "spell",
+      "name": "Invisibility",
+      "level": 2,
+      "casting": "action",
+      "concentration": true,
+      "source": "Sorcerer",
+      "summary": "Action; Touch; Concentration, up to 1 hour. Target has the Invisible condition. The spell ends for it after it makes an attack roll, deals damage, or casts a spell. Job: Help the party scout or approach quietly. Caution: Being invisible does not automatically make you hidden or silent."
+    },
+    {
+      "id": "spell.counterspell",
+      "kind": "spell",
+      "name": "Counterspell",
+      "level": 3,
+      "casting": "reaction",
+      "concentration": false,
+      "source": "Sorcerer",
+      "summary": "Reaction: see a creature within 60 ft casting with V, S, or M components; 60 ft; Instantaneous. On failure the spell dissipates with no effect; the casting action, Bonus Action, or Reaction is wasted. If it used a spell slot, that slot is not expended. Job: Attempt to interrupt a dangerous enemy spell. Caution: Use the 2024 save, not the legacy ability check. A cast with no components supplies no trigger."
+    },
+    {
+      "id": "spell.hypnotic-pattern",
+      "kind": "spell",
+      "name": "Hypnotic Pattern",
+      "level": 3,
+      "casting": "action",
+      "concentration": true,
+      "source": "Sorcerer",
+      "summary": "Action; 120 ft; Concentration, up to 1 minute. On failure: Charmed, Incapacitated, and Speed 0. Ends for a target when it takes damage or another creature uses an action to shake it out. Job: Remove a group from the immediate fight; use Careful around allies. Caution: These creatures are not Unconscious. Charm immunity blocks the spell's effect; check the actual condition immunities, not creature type. Careful Spell can protect up to three chosen creatures for 1 SP."
+    },
+    {
+      "id": "spell.fireball",
+      "kind": "spell",
+      "name": "Fireball",
+      "level": 3,
+      "casting": "action",
+      "concentration": false,
+      "source": "Sorcerer",
+      "summary": "Action; 150 ft; Instantaneous. 8d6 fire, half on success; unattended flammable objects ignite. Job: End a dangerous cluster quickly; use Careful around allies. Caution: Check allies and collateral fire. Careful Spell protects up to three creatures from damage for 1 SP."
+    },
+    {
+      "id": "spell.chromatic-orb",
+      "kind": "spell",
+      "name": "Chromatic Orb",
+      "level": 1,
+      "casting": "action",
+      "concentration": false,
+      "source": "Draconic Sorcery, level 3 (always prepared)",
+      "summary": "Action; 90 ft; Instantaneous. On a hit: 3d8 acid, cold, fire, lightning, poison, or thunder. If at least two damage dice match, the orb can leap to a different target within 30 ft; make a new attack and damage roll. Each creature can be targeted only once per casting. Caution: Diamond ownership is pending. Subtle Spell does not remove the priced component."
+    },
+    {
+      "id": "spell.command",
+      "kind": "spell",
+      "name": "Command",
+      "level": 1,
+      "casting": "action",
+      "concentration": false,
+      "source": "Draconic Sorcery, level 3 (always prepared)",
+      "summary": "Action; 60 ft; Instantaneous. On failure, its next turn follows one command: Approach (shortest route, ends within 5 ft); Drop (drop held items and end turn); Flee (fastest means away); Grovel (Prone, end turn); Halt (no movement, action, or Bonus Action). Caution: Do not add the old language or Undead restrictions to the 2024 text."
+    },
+    {
+      "id": "spell.alter-self",
+      "kind": "spell",
+      "name": "Alter Self",
+      "level": 2,
+      "casting": "action",
+      "concentration": true,
+      "source": "Draconic Sorcery, level 3 (always prepared)",
+      "summary": "Action; Self; Concentration, up to 1 hour. Choose aquatic adaptation (water breathing; Swim Speed equals Speed), appearance (including voice; same size and basic shape), or natural weapons (Unarmed Strike damage 1d6 plus Charisma, using Charisma to attack). Change mode with a Magic action. Caution: Appearance does not grant another creature’s statistics or skills. Self range cannot be delivered through a familiar."
+    },
+    {
+      "id": "spell.dragons-breath",
+      "kind": "spell",
+      "name": "Dragon's Breath",
+      "level": 2,
+      "casting": "bonus",
+      "concentration": true,
+      "source": "Draconic Sorcery, level 3 (always prepared)",
+      "summary": "Bonus Action; Touch; Concentration, up to 1 minute. Choose acid, cold, fire, lightning, or poison. The recipient can use a Magic action to exhale a 15-ft cone: 3d6 chosen damage, half on success. Caution: Recipient pays its own action. Familiar use and Careful Spell on later exhalations remain table rulings."
+    },
+    {
+      "id": "spell.fear",
+      "kind": "spell",
+      "name": "Fear",
+      "level": 3,
+      "casting": "action",
+      "concentration": true,
+      "source": "Draconic Sorcery, level 5 (always prepared)",
+      "summary": "Action; Self; Concentration, up to 1 minute. On failure, drop held items and become Frightened. Each turn, Dash away by the safest route unless there is nowhere to move. End a turn out of your sight: repeat the save, ending the spell on success. Caution: Check actual Frightened immunity, not creature type. A failed save still drops held items under this spell's text; fleeing may draw Opportunity Attacks or bring reinforcements."
+    },
+    {
+      "id": "spell.fly",
+      "kind": "spell",
+      "name": "Fly",
+      "level": 3,
+      "casting": "action",
+      "concentration": true,
+      "source": "Draconic Sorcery, level 5 (always prepared)",
+      "summary": "Action; Touch; Concentration, up to 10 minutes. Grant Fly Speed 60 ft and hover. A target aloft when it ends falls unless it can stop the fall. Caution: Agree on landing and preserve your concentration; hold Feather Fall when appropriate."
+    },
+    {
+      "id": "spell.speak-with-animals",
+      "kind": "spell",
+      "name": "Speak with Animals",
+      "level": 1,
+      "casting": "action",
+      "concentration": false,
+      "ritual": true,
+      "freeUse": "speak-with-animals-free",
+      "source": "Forest Gnome (always prepared)",
+      "summary": "Action or ritual (+10 minutes); Self; 10 minutes. Understand and verbally communicate with Beasts; use Influence skills with them. Their information is shaped by their lives, nearby places, and recent events. Caution: Forest Gnome: three free casts per Long Rest, or slots/ritual. Conversation is not obedience or mind reading. Use Charisma as the lineage spellcasting ability."
+    },
+    {
+      "id": "spell.find-familiar",
+      "kind": "spell",
+      "name": "Find Familiar",
+      "level": 1,
+      "casting": "hour",
+      "concentration": false,
+      "ritual": true,
+      "freeUse": "find-familiar-free",
+      "source": "Magic Initiate (always prepared)",
+      "summary": "1 hour or ritual (70 minutes total); 10 ft; Instantaneous; familiar persists. Confirmed DM ruling: an actual physical, intelligent companion. You can summon it and put it away; once summoned, that individual is your familiar. If it dies, it is gone and its death negatively affects Kief. It can legitimately help but will not willingly sacrifice itself just because it is asked. Caution: Recorded 2026-10-07 from Binyled via Ryan. Exact death penalty, 0 HP/healing rules, Intelligence score, creature type, form/stat block, and remaining spell mechanics are unspecified. Casting/time/components…"
+    },
+    {
+      "id": "feature.innate-sorcery",
+      "kind": "feature",
+      "name": "Innate Sorcery",
+      "casting": "bonus",
+      "costs": [
+        {
+          "resource": "innate-sorcery",
+          "amount": 1
+        }
+      ],
+      "source": "Sorcerer",
+      "summary": "Bonus Action, 1 minute: Sorcerer spell save DC 15 instead of 14 and advantage on Sorcerer spell attacks (not +1 to hit). Not a spell, so a leveled Action spell can follow on the same turn."
+    },
+    {
+      "id": "feature.create-slot-1",
+      "kind": "feature",
+      "name": "Font of Magic: create 1st-level slot",
+      "casting": "bonus",
+      "costs": [
+        {
+          "resource": "sorcery-points",
+          "amount": 2
+        }
+      ],
+      "grantsSlot": 1,
+      "source": "Sorcerer",
+      "summary": "Bonus Action: spend 2 SP to create a 1st-level slot. Created slots vanish at a Long Rest."
+    },
+    {
+      "id": "feature.create-slot-2",
+      "kind": "feature",
+      "name": "Font of Magic: create 2nd-level slot",
+      "casting": "bonus",
+      "costs": [
+        {
+          "resource": "sorcery-points",
+          "amount": 3
+        }
+      ],
+      "grantsSlot": 2,
+      "source": "Sorcerer",
+      "summary": "Bonus Action: spend 3 SP to create a 2nd-level slot."
+    },
+    {
+      "id": "feature.create-slot-3",
+      "kind": "feature",
+      "name": "Font of Magic: create 3rd-level slot",
+      "casting": "bonus",
+      "costs": [
+        {
+          "resource": "sorcery-points",
+          "amount": 5
+        }
+      ],
+      "grantsSlot": 3,
+      "source": "Sorcerer",
+      "summary": "Bonus Action: spend 5 SP to create a 3rd-level slot (highest creatable at level 5)."
+    },
+    {
+      "id": "feature.convert-slot-1",
+      "kind": "feature",
+      "name": "Font of Magic: convert 1st-level slot",
+      "casting": "free",
+      "spendsSlot": 1,
+      "gains": {
+        "resource": "sorcery-points",
+        "amount": 1
+      },
+      "source": "Sorcerer",
+      "summary": "No action: expend a 1st-level slot for 1 SP, never above the maximum."
+    },
+    {
+      "id": "feature.convert-slot-2",
+      "kind": "feature",
+      "name": "Font of Magic: convert 2nd-level slot",
+      "casting": "free",
+      "spendsSlot": 2,
+      "gains": {
+        "resource": "sorcery-points",
+        "amount": 2
+      },
+      "source": "Sorcerer",
+      "summary": "No action: expend a 2nd-level slot for 2 SP, never above the maximum."
+    },
+    {
+      "id": "feature.convert-slot-3",
+      "kind": "feature",
+      "name": "Font of Magic: convert 3rd-level slot",
+      "casting": "free",
+      "spendsSlot": 3,
+      "gains": {
+        "resource": "sorcery-points",
+        "amount": 3
+      },
+      "source": "Sorcerer",
+      "summary": "No action: expend a 3rd-level slot for 3 SP, never above the maximum."
+    },
+    {
+      "id": "feature.sorcerous-restoration",
+      "kind": "feature",
+      "name": "Sorcerous Restoration",
+      "casting": "special",
+      "costs": [
+        {
+          "resource": "sorcerous-restoration",
+          "amount": 1
+        }
+      ],
+      "source": "Sorcerer",
+      "summary": "At the end of a Short Rest, recover up to 2 spent SP; once per Long Rest. At full SP, leave it unused."
+    },
+    {
+      "id": "metamagic.careful",
+      "kind": "metamagic",
+      "name": "Careful Spell",
+      "casting": "free",
+      "costs": [
+        {
+          "resource": "sorcery-points",
+          "amount": 1
+        }
+      ],
+      "source": "Sorcerer",
+      "summary": "1 SP: up to 3 chosen creatures automatically succeed on the spell's save; if success halves damage they take none. Best on Fireball and Hypnotic Pattern. One Metamagic per spell."
+    },
+    {
+      "id": "metamagic.subtle",
+      "kind": "metamagic",
+      "name": "Subtle Spell",
+      "casting": "free",
+      "costs": [
+        {
+          "resource": "sorcery-points",
+          "amount": 1
+        }
+      ],
+      "source": "Sorcerer",
+      "summary": "1 SP: no Verbal, Somatic, or unpriced unconsumed Material components. Removes Counterspell's trigger when no components remain; visible effects can still give it away."
+    },
+    {
+      "id": "feature.familiar-senses",
+      "kind": "feature",
+      "name": "See and hear through Mr. Big",
+      "casting": "bonus",
+      "source": "Find Familiar (provisional)",
+      "summary": "Bonus Action: see and hear through Mr. Big until the start of Kief's next turn, keeping Kief's own senses. Provisional 2024 mechanic under the DM's familiar override. Does not move a spell's origin."
+    },
+    {
+      "id": "action.attack",
+      "kind": "action",
+      "name": "Attack (weapon)",
+      "casting": "action",
+      "source": "Rules",
+      "summary": "Simple weapon attack. Strength 8 / Dex 14; rarely better than a cantrip."
+    },
+    {
+      "id": "action.dash",
+      "kind": "action",
+      "name": "Dash",
+      "casting": "action",
+      "source": "Rules",
+      "summary": "Extra movement equal to Speed (30 ft) this turn."
+    },
+    {
+      "id": "action.disengage",
+      "kind": "action",
+      "name": "Disengage",
+      "casting": "action",
+      "source": "Rules",
+      "summary": "Movement does not provoke Opportunity Attacks this turn."
+    },
+    {
+      "id": "action.dodge",
+      "kind": "action",
+      "name": "Dodge",
+      "casting": "action",
+      "source": "Rules",
+      "summary": "Attacks against you have disadvantage and you have advantage on Dex saves until your next turn; helps hold concentration by avoiding hits."
+    },
+    {
+      "id": "action.help",
+      "kind": "action",
+      "name": "Help",
+      "casting": "action",
+      "source": "Rules",
+      "summary": "Give an ally advantage on their next ability check or attack against an enemy within 5 ft of you."
+    },
+    {
+      "id": "action.hide",
+      "kind": "action",
+      "name": "Hide",
+      "casting": "action",
+      "source": "Rules",
+      "summary": "DC 15 Stealth check while out of sight; Kief has Stealth +2."
+    },
+    {
+      "id": "action.ready",
+      "kind": "action",
+      "name": "Ready",
+      "casting": "action",
+      "source": "Rules",
+      "summary": "Prepare an action or spell for a trigger, using your Reaction. A readied spell needs concentration until released and spends its slot even if never released."
+    },
+    {
+      "id": "action.search",
+      "kind": "action",
+      "name": "Search",
+      "casting": "action",
+      "source": "Rules",
+      "summary": "Wisdom check (Perception, Insight, Medicine, Survival) to find something."
+    },
+    {
+      "id": "action.study",
+      "kind": "action",
+      "name": "Study",
+      "casting": "action",
+      "source": "Rules",
+      "summary": "Intelligence check (Arcana, History, Investigation, Nature, Religion) to recall or work out something."
+    },
+    {
+      "id": "action.influence",
+      "kind": "action",
+      "name": "Influence",
+      "casting": "action",
+      "source": "Rules",
+      "summary": "Charisma or Wisdom check to sway a creature's attitude; Persuasion +6 is Kief's strongest social tool."
+    },
+    {
+      "id": "action.talk",
+      "kind": "action",
+      "name": "Speak to the party",
+      "casting": "free",
+      "source": "Rules",
+      "summary": "Brief communication on your turn: call targets, warn allies, or ask who wants Fly or Invisibility."
+    },
+    {
+      "id": "companion.mr-big.dash",
+      "kind": "companion",
+      "companion": "mr-big",
+      "name": "Mr. Big: Dash or move",
+      "casting": "action",
+      "source": "Mr. Big",
+      "summary": "Mr. Big moves on his own initiative; Speed 40 ft, climb 40 ft."
+    },
+    {
+      "id": "companion.mr-big.hide",
+      "kind": "companion",
+      "companion": "mr-big",
+      "name": "Mr. Big: Hide or scout",
+      "casting": "action",
+      "source": "Mr. Big",
+      "summary": "Stealth +4, Perception +3, Darkvision 60 ft. Scouts and reports telepathically within 100 ft (provisional)."
+    },
+    {
+      "id": "companion.mr-big.help",
+      "kind": "companion",
+      "companion": "mr-big",
+      "name": "Mr. Big: Help",
+      "casting": "action",
+      "source": "Mr. Big",
+      "summary": "Gives an ally advantage, but must be within 5 ft of the enemy; with 2 HP he is badly exposed."
+    },
+    {
+      "id": "companion.mr-big.dodge",
+      "kind": "companion",
+      "companion": "mr-big",
+      "name": "Mr. Big: Dodge or retreat",
+      "casting": "action",
+      "source": "Mr. Big",
+      "summary": "Keep him alive; he will not sacrifice himself on command and his death harms Kief."
+    },
+    {
+      "id": "companion.mr-big.deliver-touch",
+      "kind": "companion",
+      "companion": "mr-big",
+      "name": "Mr. Big: deliver a touch spell",
+      "casting": "reaction",
+      "source": "Mr. Big (provisional)",
+      "summary": "Mr. Big's Reaction delivers Kief's touch spell (Fly, Invisibility, Dragon's Breath, Mending) within 100 ft of Kief and 5 ft of the target. Kief pays the costs. Provisional pending the DM's familiar ruling."
+    }
+  ],
+  "companions": [
+    {
+      "id": "mr-big",
+      "name": "Mr. Big",
+      "summary": "A tiny, entirely silent cow familiar. A real, intelligent companion: if he dies he is gone, his death harms Kief, and he will not sacrifice himself on command.",
+      "notes": [
+        "Cannot attack. Rolls his own initiative. Can Dodge, Dash, Disengage, Hide, and Help.",
+        "Cow appearance adds no attacks, size, carrying strength, or weight.",
+        "Signals: sit = hold; circle = fall back; stare = look here; lie down = danger/freeze; return = abort."
+      ],
+      "stats": [
+        "Armor Class: 12 (provisional 2024 Cat)",
+        "Hit Points: 2 (1d4) (provisional 2024 Cat)",
+        "Speed: 40 ft., climb 40 ft. (provisional 2024 Cat)",
+        "Darkvision: 60 ft. (provisional 2024 Cat)",
+        "Skills: Perception +3, Stealth +4 (Passive Perception 13). (provisional 2024 Cat)",
+        "Trait: Jumper (uses Dexterity instead of Strength for jump distance). (provisional 2024 Cat)"
+      ]
+    }
+  ],
+  "personality": {
+    "traits": [
+      "I take a long time to finish a sentence, but I notice when somebody needs help. I consult Mr. Big on serious matters and interpret his blinks with unjustified confidence."
+    ],
+    "ideals": [
+      "Magic is the world's chemistry talking. A good blend, a good story, and a warm fire should be shared."
+    ],
+    "bonds": [
+      "Mr. Big eats first. My people all get home. Somewhere out there is the perfect blend: part tea, part herb, part prophecy."
+    ],
+    "flaws": [
+      "I mistake ominous botanical phenomena for promising business opportunities, and overstate how much Mr. Big understands. When lives are at stake, I still listen to the party."
+    ],
+    "voice": [
+      "Never confirm what is in the blends. He may be pleasantly altered, naturally unhurried, magically distracted, or all three. The joke is his delivery; his teammates can depend on his decisions. His herbs have no invented healing or drug mechanics."
+    ],
+    "backstory": [
+      "Kief is a 124-year-old former tea merchant: 3 feet 1 inch tall, 38 pounds, russet-brown skin, singed hair, patched robe, and a suspiciously well-organized satchel. He smells of bergamot, woodsmoke, and something he calls “a regional blend.” Faint ember-orange scales show when his magic wakes up.",
+      "The glow-moss discovery and shop explosion remain. Whether the moss awakened his draconic magic, merely revealed it, or has nothing to do with it is a useful mystery for the DM. He travels with Mr. Big, a tiny, entirely silent cow, and regards the Leaf & Ledger's scattered herb merchants as a loose family. The Greenvale Tea Consortium disputes his license and his account of the explosion.",
+      "A kingdom gone sour looks to Kief like a garden mystery and, possibly, an extraordinary tea market. He wants to hear how the roads, crops, and old stories changed; the bond keeps him walking after curiosity runs out: his people get home. The map's origin and Kief's specific stake remain open for the DM and player to settle."
+    ]
+  },
+  "goals": [
+    "Be a dependable teammate: open with one useful control spell, then protect concentration.",
+    "Prevent damage and create openings for allies; keep an exit route and one Reaction available when possible.",
+    "Choose spells for a specific purpose instead of repeating one tactic every round.",
+    "Keep Mr. Big safe: agree on a safe job and an exit, and change plans when he refuses.",
+    "Everyone gets home."
+  ],
+  "partyGaps": [
+    "Kief has no healing magic; never imply tea restores HP.",
+    "No Investigation, Nature, or Survival proficiency.",
+    "No light source now that Light was swapped for Shape Water.",
+    "No Remove Curse; Detect Magic cannot read a curse's terms.",
+    "Party composition is not yet confirmed."
+  ],
+  "campaign": {
+    "name": "Candy Land: Sugar & Shadow",
+    "tone": "Wit and whimsy inside a cursed, dark-fairytale kingdom. Creative spell use is encouraged; spamming one tactic is not.",
+    "premise": "Candy Land, long after the story ended well: a kingdom warped and gnarled by a curse, a King missing for years, a Princess rumored kidnapped, dangerous roads, and no clear authority. The party has a map, a trail of half-forgotten stories, and no promise of a happy ending."
+  },
+  "rulings": [
+    {
+      "id": "confirmed.shape-water-liquids",
+      "topic": "Shape Water on liquids",
+      "status": "confirmed",
+      "text": "Use the published Shape Water mechanics with the approved liquid scope: visible liquid within 30 feet, fitting in a 5-foot cube; one listed effect per casting; no concentration; at most two lasting effects active. The message does not specify how freezing or hardening works for each unusual candy liquid, or grant extra damage, control of creatures, or permanent creations. Resolve those particular outcomes with the DM. The exact DM wording and original message time were not supplied.",
+      "triggers": [
+        [
+          "cantrip.shape-water"
+        ]
+      ]
+    },
+    {
+      "id": "guidance.wit-and-whimsy",
+      "topic": "Campaign direction",
+      "status": "guidance",
+      "text": "What the DM said: the whole campaign is “wit and whimsy.” This is a campaign for something Ryan thinks could be used in a fun or interesting way, or has simply wanted to try. Practical direction (our interpretation): when considering a replacement, start with a playful idea Ryan wants to try and the scenes it could create with the party. Check its actual rules and availability before changing the build. The cursed-kingdom premise remains, now with an explicit wit-and-whimsy direction; it should not be treated as a mandate for relentlessly grim play."
+    },
+    {
+      "id": "guidance.no-spam",
+      "topic": "Spell use and table flow",
+      "status": "guidance",
+      "text": "What the DM said: no spell ban was stated in this reply. He allows “shady shifty” tactics and says the issue is how they are used and the player’s behavior. He explicitly said Silvery Barbs and Mind Sliver have a place, but objects when they are spammed. He warned that upcoming enemies may then have resistances or immunities they would not normally have. Practical play guidance (our interpretation): choose spells for a specific purpose rather than treating one tactic as the automatic answer every round. Mind Sliver is no longer in the current build. Choose the action that serves the current situation, keep resolution brief, and leave teammates room to act. This is table-flow guidance, not an invented once-per-fight rule or a required spell swap. If repeated use becomes an issue, clarify the expectation with the DM rather than guessing a numerical limit."
+    },
+    {
+      "id": "confirmed.one-slot-per-turn",
+      "topic": "One spell slot per turn",
+      "status": "confirmed",
+      "text": "Core Rule: On any single turn, a creature can expend only one spell slot to cast a spell (2024 PHB p. 237). Implication for Bonus Actions: Casting a bonus action spell using a slot (such as Misty Step) prevents casting any Action spell that expends a slot on that same turn. Casting a cantrip (such as Fire Bolt, Ray of Frost, or Elementalism) or taking a non-spell action remains legal. Innate Sorcery Interaction: Activating Innate Sorcery is a Bonus Action granted by a class feature, not casting a spell. Kief can activate Innate Sorcery and cast a leveled spell (such as Hypnotic Pattern or Fireball) using a spell slot as an Action on the same turn. Reactions on Kief's Turn: If Kief casts a spell using a slot as an Action (e.g., Fireball), he cannot cast a Reaction spell using a slot (such as Counterspell or Shield) on that same turn, even if an enemy attempts to counterspell his spell. Reactions on Other Turns: Reactions taken on another creature's turn occur on a separate turn. Kief can freely cast Counterspell, Shield, or Feather Fall on other turns, provided his Reaction and a spell slot are available."
+    },
+    {
+      "id": "confirmed.counterspell",
+      "topic": "Counterspell (2024)",
+      "status": "confirmed",
+      "text": "Trigger: You see a creature within 60 feet casting a spell that has Verbal, Somatic, or Material components. Spells or innate abilities lacking perceptible components cannot be perceived as casting and cannot be counterspelled. Saving Throw Mechanic: The target makes a Constitution saving throw against Kief's spell save DC (DC 14 base, or DC 15 while Innate Sorcery is active). On a successful save, the spell is not interrupted and takes effect normally. On a failed save, the spell fails and has no effect. Slot Preservation: If the interrupted spell required a spell slot, the target caster does not lose the spell slot; only their action, bonus action, or reaction is expended. No Auto-Cancellation: Under 2024 rules, Counterspell no longer provides automatic cancellation based on spell slot level comparison. The Constitution saving throw applies across all interrupted spell levels."
+    },
+    {
+      "id": "confirmed.metamagic",
+      "topic": "Metamagic at level 5",
+      "status": "confirmed",
+      "text": "One Metamagic Per Spell: Kief can apply only one Metamagic option when casting a spell, unless an exception explicitly applies. Careful Spell (1 SP): When casting a spell that forces other creatures to make a saving throw, Kief can protect up to 3 creatures (Charisma modifier = +3). Chosen creatures automatically succeed on their saving throw against the spell. If the spell normally deals half damage on a successful save (e.g., Fireball), protected creatures take 0 damage. Hypnotic Pattern application: Protected allies auto-succeed and avoid the Incapacitated/speed 0 effect entirely. Web timing: Saves occur on first entry on a turn or at the start of a turn in the webs, not when casting or ending a turn. Careful does not remove difficult terrain. Its interaction with delayed/repeated saves is pending a recorded DM ruling; do not promise safe passage. Subtle Spell (1 SP): Removes Verbal and Somatic components, and Material components without a specified gold cost that are not consumed. When Subtle removes every component, Counterspell has no component-based trigger. Priced or consumed materials remain; Subtle is not blanket protection when casting with remaining components is…"
+    },
+    {
+      "id": "confirmed.concentration",
+      "topic": "Concentration",
+      "status": "confirmed",
+      "text": "Strict Single Concentration: Kief can concentrate on exactly one spell at a time. The following prepared spells compete directly for concentration: Web (2nd) Hypnotic Pattern (3rd) Fly (3rd, Draconic) Invisibility (2nd) Fear (3rd, Draconic) Alter Self (2nd, Draconic) Dragon's Breath (2nd, Draconic) Detect Magic (1st, ritual/slot) Damage Concentration Checks: Constitution saving throw: DC 10 or half the damage taken, whichever number is higher (2024 PHB cap: maximum DC 30). Kief's Constitution save modifier is +7 (Constitution 18 [+4] + Proficiency [+3]). On a standard DC 10 check (damage ≤ 21), Kief succeeds on a roll of 3 or higher (90% success rate; only natural rolls of 1 or 2 fail). Fly Landing Protocol: Ending concentration on Fly causes airborne creatures to fall immediately unless they have an alternate means of landing or Feather Fall is available as a Reaction."
+    },
+    {
+      "id": "confirmed.familiar-override",
+      "topic": "Mr. Big is a real companion",
+      "status": "confirmed",
+      "text": "The familiar is an actual physical creature, not a disposable summoned spirit. You can summon it and put it away. Once summoned, that individual is your familiar. If it dies, it is gone. Do not plan on restoring it by recasting Find Familiar. Its bond to you means its death negatively affects you. The DM considers it intelligent and able to provide legitimate help. It will not willingly sacrifice itself just because it is asked."
+    },
+    {
+      "id": "pending.familiar-mechanics",
+      "topic": "Mr. Big mechanics still to clarify",
+      "status": "pending",
+      "text": "Still to clarify: the exact death penalty; what happens at 0 HP, including any death saves or opportunity to heal; the numerical Intelligence score and specific capabilities; creature type and accepted form/stat block; and which remaining casting, dismissal, cargo, telepathy, shared-sense, and touch-delivery mechanics carry over. “How it used to be ran” does not establish a specific older edition or its penalties.",
+      "triggers": [
+        [
+          "companion.mr-big.deliver-touch"
+        ]
+      ]
+    },
+    {
+      "id": "confirmed.table-shield",
+      "topic": "Shield",
+      "status": "confirmed",
+      "text": "with AC 15, ordinary attack totals 15–19 become misses at AC 20. A total of 20 still hits; a critical hit is not negated by this AC increase. Shield lasts until the start of Kief's next turn, not a guaranteed full round."
+    },
+    {
+      "id": "confirmed.table-alter-self",
+      "topic": "Alter Self",
+      "status": "confirmed",
+      "text": "self only; Change Appearance can change voice, but not size category or basic body shape. It supplies no skill proficiency."
+    },
+    {
+      "id": "confirmed.table-sorcerous-restoration",
+      "topic": "Sorcerous Restoration",
+      "status": "confirmed",
+      "text": "optional at the end of a Short Rest. At full SP, leave the feature unused."
+    },
+    {
+      "id": "confirmed.table-familiar-cargo",
+      "topic": "Familiar cargo",
+      "status": "confirmed",
+      "text": "the published 2024 disappearance rule leaves items behind. Cargo handling and the outcome at 0 HP under this physical-familiar ruling are unconfirmed; do not assume disappearance or item transport."
+    },
+    {
+      "id": "confirmed.table-targeting",
+      "topic": "Targeting",
+      "status": "confirmed",
+      "text": "apply each spell's sight and range requirements separately from the clear-path/total-cover rules. Area spells do not universally require a visible point. Shared senses do not move the spell's origin to Mr. Big."
+    },
+    {
+      "id": "confirmed.table-detect-magic",
+      "topic": "Detect Magic",
+      "status": "confirmed",
+      "text": "detects magical effects and, when applicable, a spell's school. It does not identify creature type; do not claim it proves Mr. Big is Fey."
+    },
+    {
+      "id": "confirmed.table-signals",
+      "topic": "Signals",
+      "status": "confirmed",
+      "text": "sit = hold; circle = fall back; stare = look here; lie down = danger/freeze; return = abort. A clear exit is reported by Kief after Mr. Big's telepathic report, never by reversing the sit signal."
+    },
+    {
+      "id": "confirmed.table-hypnotic-pattern",
+      "topic": "Hypnotic Pattern",
+      "status": "confirmed",
+      "text": "Charmed, Incapacitated, Speed 0; not the Unconscious condition. Do not infer prone targets or automatic critical hits from the word “sleepers.”"
+    },
+    {
+      "id": "confirmed.condition-immunities",
+      "topic": "Condition immunities and creature types",
+      "status": "confirmed",
+      "text": "Creature type alone does not grant immunity to Charmed or Frightened. Check the target's actual stat block for condition immunities. Hypnotic Pattern relies on Charmed, so Charm immunity prevents its effect. Fear says a creature that fails its save drops what it is holding and becomes Frightened; apply a Frightened immunity to that condition, while still resolving the spell's separate dropped-item effect. Neither Fey, Undead, nor Construct is automatically immune by type. The 2024 Command text targets a creature you can see, calls for a Wisdom save, and limits the command to Approach, Drop, Flee, Grovel, or Halt. It has no shared-language or Undead exclusion; don't import those restrictions from earlier text."
+    },
+    {
+      "id": "pending.careful-web",
+      "topic": "Careful Spell with Web's delayed/repeated saves",
+      "status": "pending",
+      "text": "Pending. Keep allies out; no promised immunity.",
+      "triggers": [
+        [
+          "metamagic.careful",
+          "spell.web"
+        ]
+      ]
+    },
+    {
+      "id": "pending.dragons-breath-familiar",
+      "topic": "Dragon's Breath on a familiar; Careful on later exhalations",
+      "status": "pending",
+      "text": "Pending. Confirm before selecting the tactic.",
+      "triggers": [
+        [
+          "spell.dragons-breath",
+          "companion.mr-big.deliver-touch"
+        ]
+      ]
+    },
+    {
+      "id": "pending.shared-senses-targeting",
+      "topic": "Targeting through familiar shared senses",
+      "status": "pending",
+      "text": "Pending. Check each spell's wording, origin, range, and clear path with the DM.",
+      "triggers": [
+        [
+          "feature.familiar-senses",
+          "spell.fireball"
+        ],
+        [
+          "feature.familiar-senses",
+          "spell.web"
+        ],
+        [
+          "feature.familiar-senses",
+          "spell.hypnotic-pattern"
+        ],
+        [
+          "feature.familiar-senses",
+          "spell.command"
+        ],
+        [
+          "feature.familiar-senses",
+          "spell.fear"
+        ],
+        [
+          "feature.familiar-senses",
+          "spell.counterspell"
+        ]
+      ]
+    },
+    {
+      "id": "pending.cow-form",
+      "topic": "Cosmetic cow form and manipulating/pouring potions",
+      "status": "pending",
+      "text": "Pending. No extra capabilities assumed from appearance."
+    },
+    {
+      "id": "pending.chromatic-orb-diamond",
+      "topic": "Chromatic Orb diamond",
+      "status": "pending",
+      "text": "Chromatic Orb needs a diamond worth at least 50 GP. Ownership depends on the new campaign's gear allowance, which is not confirmed.",
+      "triggers": [
+        [
+          "spell.chromatic-orb"
+        ]
+      ]
+    },
+    {
+      "id": "pending.find-familiar-summoning",
+      "topic": "Summoning Mr. Big",
+      "status": "pending",
+      "text": "Find Familiar needs 1 hour (70 minutes as a ritual) and consumes 10+ GP of incense, even with the free casting. First-session summoning and components are not confirmed.",
+      "triggers": [
+        [
+          "spell.find-familiar"
+        ]
+      ]
+    },
+    {
+      "id": "pending.starting-gear",
+      "topic": "Starting gear",
+      "status": "pending",
+      "text": "Gold, inventory, potions, the wand, and the diamond are historical, not confirmed for Candy Land. Do not count on items."
+    }
+  ],
+  "nextLevel": {
+    "level": 6,
+    "gains": [
+      "56 fixed HP, 6 SP, slots 4/3/3, ten class preparations.",
+      "Elemental Affinity arrives; intended choice remains Fire. Only then add fire resistance and +3 to one fire-damage roll of an eligible spell.",
+      "Sorcerous Restoration becomes up to 3 SP per use.",
+      "Choose the tenth spell after actual party experience; Slow is a useful candidate for selective control if charm or fear effects have been poor fits. It calls for a Wisdom save and does not impose either condition, but check each creature's actual saves, resistances, and immunities rather than assuming a creature type decides the matchup."
+    ],
+    "rules": [
+      "At a Sorcerer level-up, replace at most one class preparation and one Sorcerer cantrip.",
+      "Level 6 adds a tenth class preparation from the Sorcerer list (levels 1–3); it may not duplicate an always-prepared spell.",
+      "Cantrip count stays the same at level 6, so a new cantrip replaces an old one.",
+      "Shape Water is not on the 2024 Sorcerer list: once swapped out it cannot come back through this feature.",
+      "Elemental Affinity: choose acid, cold, fire, lightning, or poison; the intended choice is fire.",
+      "Spell availability from other books still needs the DM's approval."
+    ],
+    "choices": [
+      {
+        "id": "levelup.add-preparation.slow",
+        "kind": "add-preparation",
+        "name": "Slow",
+        "summary": "Level 3. Wisdom save; up to six creatures lose speed, AC, Dex saves, and actions. Selective control that is neither charm nor fear."
+      },
+      {
+        "id": "levelup.add-preparation.haste",
+        "kind": "add-preparation",
+        "name": "Haste",
+        "summary": "Level 3. Concentration buff on one ally: double speed, +2 AC, an extra limited action; lethargy when it ends."
+      },
+      {
+        "id": "levelup.add-preparation.dispel-magic",
+        "kind": "add-preparation",
+        "name": "Dispel Magic",
+        "summary": "Level 3. End spells on a creature, object, or area; core curse-adjacent utility, though it does not read a curse."
+      },
+      {
+        "id": "levelup.add-preparation.sleet-storm",
+        "kind": "add-preparation",
+        "name": "Sleet Storm",
+        "summary": "Level 3. Concentration area: difficult terrain, heavy obscurement, Dex saves to stay standing, breaks concentration."
+      },
+      {
+        "id": "levelup.add-preparation.stinking-cloud",
+        "kind": "add-preparation",
+        "name": "Stinking Cloud",
+        "summary": "Level 3. Concentration area: Con save or lose the action; heavily obscured."
+      },
+      {
+        "id": "levelup.add-preparation.lightning-bolt",
+        "kind": "add-preparation",
+        "name": "Lightning Bolt",
+        "summary": "Level 3. 100-foot line, 8d6 lightning, Dex save half."
+      },
+      {
+        "id": "levelup.add-preparation.major-image",
+        "kind": "add-preparation",
+        "name": "Major Image",
+        "summary": "Level 3. Concentration illusion with sound, smell, and temperature; a whimsy-friendly problem solver."
+      },
+      {
+        "id": "levelup.add-preparation.tongues",
+        "kind": "add-preparation",
+        "name": "Tongues",
+        "summary": "Level 3. Understand and be understood in any spoken language for an hour."
+      },
+      {
+        "id": "levelup.add-preparation.gaseous-form",
+        "kind": "add-preparation",
+        "name": "Gaseous Form",
+        "summary": "Level 3. Turn a willing creature into mist to slip through gaps."
+      },
+      {
+        "id": "levelup.add-preparation.blink",
+        "kind": "add-preparation",
+        "name": "Blink",
+        "summary": "Level 3. Self: 50% chance each turn to vanish to the Ethereal Plane."
+      },
+      {
+        "id": "levelup.add-preparation.water-breathing",
+        "kind": "add-preparation",
+        "name": "Water Breathing",
+        "summary": "Level 3. Ritual; up to ten creatures breathe underwater for 24 hours."
+      },
+      {
+        "id": "levelup.add-preparation.hold-person",
+        "kind": "add-preparation",
+        "name": "Hold Person",
+        "summary": "Level 2. Concentration, Wisdom save: one Humanoid is Paralyzed."
+      },
+      {
+        "id": "levelup.add-preparation.suggestion",
+        "kind": "add-preparation",
+        "name": "Suggestion",
+        "summary": "Level 2. Concentration, Wisdom save: a reasonable course of action is followed."
+      },
+      {
+        "id": "levelup.add-preparation.mirror-image",
+        "kind": "add-preparation",
+        "name": "Mirror Image",
+        "summary": "Level 2. Three illusory duplicates absorb attacks; no concentration."
+      },
+      {
+        "id": "levelup.add-preparation.blur",
+        "kind": "add-preparation",
+        "name": "Blur",
+        "summary": "Level 2. Concentration self buff: attackers have disadvantage."
+      },
+      {
+        "id": "levelup.add-preparation.shatter",
+        "kind": "add-preparation",
+        "name": "Shatter",
+        "summary": "Level 2. 10-foot sphere, 3d8 thunder, Con save half."
+      },
+      {
+        "id": "levelup.add-preparation.scorching-ray",
+        "kind": "add-preparation",
+        "name": "Scorching Ray",
+        "summary": "Level 2. Three rays, 2d6 fire each, spell attacks."
+      },
+      {
+        "id": "levelup.add-preparation.darkness",
+        "kind": "add-preparation",
+        "name": "Darkness",
+        "summary": "Level 2. Concentration 15-foot sphere of magical darkness."
+      },
+      {
+        "id": "levelup.add-preparation.levitate",
+        "kind": "add-preparation",
+        "name": "Levitate",
+        "summary": "Level 2. Concentration, raise one creature or object up to 20 feet."
+      },
+      {
+        "id": "levelup.add-preparation.see-invisibility",
+        "kind": "add-preparation",
+        "name": "See Invisibility",
+        "summary": "Level 2. See invisible creatures and objects for an hour."
+      },
+      {
+        "id": "levelup.add-preparation.spider-climb",
+        "kind": "add-preparation",
+        "name": "Spider Climb",
+        "summary": "Level 2. Concentration, one creature climbs walls and ceilings."
+      },
+      {
+        "id": "levelup.add-preparation.enlarge-reduce",
+        "kind": "add-preparation",
+        "name": "Enlarge/Reduce",
+        "summary": "Level 2. Concentration, grow or shrink a creature or object."
+      },
+      {
+        "id": "levelup.add-preparation.sleep",
+        "kind": "add-preparation",
+        "name": "Sleep",
+        "summary": "Level 1. Concentration, Wisdom save in a 5-foot-radius sphere: Incapacitated, then Unconscious."
+      },
+      {
+        "id": "levelup.add-preparation.silent-image",
+        "kind": "add-preparation",
+        "name": "Silent Image",
+        "summary": "Level 1. Concentration visual illusion up to a 15-foot cube."
+      },
+      {
+        "id": "levelup.add-preparation.fog-cloud",
+        "kind": "add-preparation",
+        "name": "Fog Cloud",
+        "summary": "Level 1. Concentration 20-foot-radius heavily obscured sphere."
+      },
+      {
+        "id": "levelup.add-preparation.charm-person",
+        "kind": "add-preparation",
+        "name": "Charm Person",
+        "summary": "Level 1. Wisdom save: one Humanoid is Charmed for an hour."
+      },
+      {
+        "id": "levelup.add-preparation.mage-armor",
+        "kind": "add-preparation",
+        "name": "Mage Armor",
+        "summary": "Level 1. Not useful: Draconic Resilience already sets AC 15."
+      },
+      {
+        "id": "levelup.add-preparation.magic-missile",
+        "kind": "add-preparation",
+        "name": "Magic Missile",
+        "summary": "Level 1. Three automatic-hit darts of 1d4+1 force."
+      },
+      {
+        "id": "levelup.add-preparation.disguise-self",
+        "kind": "add-preparation",
+        "name": "Disguise Self",
+        "summary": "Level 1. Change your appearance for an hour."
+      },
+      {
+        "id": "levelup.add-preparation.comprehend-languages",
+        "kind": "add-preparation",
+        "name": "Comprehend Languages",
+        "summary": "Level 1. Ritual; understand any spoken or written language."
+      },
+      {
+        "id": "levelup.add-preparation.expeditious-retreat",
+        "kind": "add-preparation",
+        "name": "Expeditious Retreat",
+        "summary": "Level 1. Concentration: Dash as a Bonus Action."
+      },
+      {
+        "id": "levelup.add-preparation.thunderwave",
+        "kind": "add-preparation",
+        "name": "Thunderwave",
+        "summary": "Level 1. 15-foot cube, 2d8 thunder and push 10 feet, Con save."
+      },
+      {
+        "id": "levelup.swap-out.shield",
+        "kind": "swap-out",
+        "name": "Shield",
+        "summary": "Drop level 1 Shield: Stay upright and preserve the control spell already helping everyone."
+      },
+      {
+        "id": "levelup.swap-out.feather-fall",
+        "kind": "swap-out",
+        "name": "Feather Fall",
+        "summary": "Drop level 1 Feather Fall: Catch up to five falling creatures within 60 feet using a Reaction."
+      },
+      {
+        "id": "levelup.swap-out.detect-magic",
+        "kind": "swap-out",
+        "name": "Detect Magic",
+        "summary": "Drop level 1 Detect Magic: Ritual investigation when time permits; detects magic, not every trap."
+      },
+      {
+        "id": "levelup.swap-out.misty-step",
+        "kind": "swap-out",
+        "name": "Misty Step",
+        "summary": "Drop level 2 Misty Step: Bonus Action escape to a visible space within 30 feet; self only."
+      },
+      {
+        "id": "levelup.swap-out.web",
+        "kind": "swap-out",
+        "name": "Web",
+        "summary": "Drop level 2 Web: Restrain enemies and create opportunities for allies' attacks."
+      },
+      {
+        "id": "levelup.swap-out.invisibility",
+        "kind": "swap-out",
+        "name": "Invisibility",
+        "summary": "Drop level 2 Invisibility: Help the party scout or approach quietly."
+      },
+      {
+        "id": "levelup.swap-out.counterspell",
+        "kind": "swap-out",
+        "name": "Counterspell",
+        "summary": "Drop level 3 Counterspell: Attempt to interrupt a dangerous enemy spell."
+      },
+      {
+        "id": "levelup.swap-out.hypnotic-pattern",
+        "kind": "swap-out",
+        "name": "Hypnotic Pattern",
+        "summary": "Drop level 3 Hypnotic Pattern: Remove a group from the immediate fight; use Careful around allies."
+      },
+      {
+        "id": "levelup.swap-out.fireball",
+        "kind": "swap-out",
+        "name": "Fireball",
+        "summary": "Drop level 3 Fireball: End a dangerous cluster quickly; use Careful around allies."
+      },
+      {
+        "id": "levelup.cantrip-in.light",
+        "kind": "cantrip-in",
+        "name": "Light",
+        "summary": "Touch an object to shed bright light; covers the party's light gap."
+      },
+      {
+        "id": "levelup.cantrip-in.mind-sliver",
+        "kind": "cantrip-in",
+        "name": "Mind Sliver",
+        "summary": "Int save, 1d6+ psychic and −1d4 on the next save. The DM warned against spamming it."
+      },
+      {
+        "id": "levelup.cantrip-in.message",
+        "kind": "cantrip-in",
+        "name": "Message",
+        "summary": "Whisper to a creature within 120 feet; quiet coordination."
+      },
+      {
+        "id": "levelup.cantrip-in.sorcerous-burst",
+        "kind": "cantrip-in",
+        "name": "Sorcerous Burst",
+        "summary": "Ranged spell attack, d8s of a chosen element that can explode further."
+      },
+      {
+        "id": "levelup.cantrip-in.friends",
+        "kind": "cantrip-in",
+        "name": "Friends",
+        "summary": "Advantage on Charisma checks against one creature, which knows afterward."
+      },
+      {
+        "id": "levelup.cantrip-in.dancing-lights",
+        "kind": "cantrip-in",
+        "name": "Dancing Lights",
+        "summary": "Concentration, up to four moving lights."
+      },
+      {
+        "id": "levelup.cantrip-in.thunderclap",
+        "kind": "cantrip-in",
+        "name": "Thunderclap",
+        "summary": "5-foot burst, Con save, thunder damage."
+      },
+      {
+        "id": "levelup.cantrip-in.shocking-grasp",
+        "kind": "cantrip-in",
+        "name": "Shocking Grasp",
+        "summary": "Melee spell attack; target can't take Reactions."
+      },
+      {
+        "id": "levelup.cantrip-in.chill-touch",
+        "kind": "cantrip-in",
+        "name": "Chill Touch",
+        "summary": "Melee spell attack; necrotic damage, no healing until your next turn."
+      },
+      {
+        "id": "levelup.cantrip-in.blade-ward",
+        "kind": "cantrip-in",
+        "name": "Blade Ward",
+        "summary": "Concentration: attackers subtract 1d4."
+      },
+      {
+        "id": "levelup.cantrip-in.true-strike",
+        "kind": "cantrip-in",
+        "name": "True Strike",
+        "summary": "Attack with a weapon using your spellcasting ability."
+      },
+      {
+        "id": "levelup.cantrip-out.fire-bolt",
+        "kind": "cantrip-out",
+        "name": "Fire Bolt",
+        "summary": "Drop Fire Bolt."
+      },
+      {
+        "id": "levelup.cantrip-out.ray-of-frost",
+        "kind": "cantrip-out",
+        "name": "Ray of Frost",
+        "summary": "Drop Ray of Frost."
+      },
+      {
+        "id": "levelup.cantrip-out.elementalism",
+        "kind": "cantrip-out",
+        "name": "Elementalism",
+        "summary": "Drop Elementalism."
+      },
+      {
+        "id": "levelup.cantrip-out.shape-water",
+        "kind": "cantrip-out",
+        "name": "Shape Water",
+        "summary": "Drop Shape Water."
+      },
+      {
+        "id": "levelup.cantrip-out.prestidigitation",
+        "kind": "cantrip-out",
+        "name": "Prestidigitation",
+        "summary": "Drop Prestidigitation."
+      },
+      {
+        "id": "levelup.affinity.acid",
+        "kind": "affinity",
+        "name": "Acid",
+        "summary": "Elemental Affinity: Acid. Resistance to acid and +Charisma to one damage roll of a spell dealing acid damage."
+      },
+      {
+        "id": "levelup.affinity.cold",
+        "kind": "affinity",
+        "name": "Cold",
+        "summary": "Elemental Affinity: Cold. Resistance to cold and +Charisma to one damage roll of a spell dealing cold damage."
+      },
+      {
+        "id": "levelup.affinity.fire",
+        "kind": "affinity",
+        "name": "Fire",
+        "summary": "Elemental Affinity: Fire. Resistance to fire and +Charisma to one damage roll of a spell dealing fire damage."
+      },
+      {
+        "id": "levelup.affinity.lightning",
+        "kind": "affinity",
+        "name": "Lightning",
+        "summary": "Elemental Affinity: Lightning. Resistance to lightning and +Charisma to one damage roll of a spell dealing lightning damage."
+      },
+      {
+        "id": "levelup.affinity.poison",
+        "kind": "affinity",
+        "name": "Poison",
+        "summary": "Elemental Affinity: Poison. Resistance to poison and +Charisma to one damage roll of a spell dealing poison damage."
+      }
+    ],
+    "limits": {
+      "add-preparation": 2,
+      "swap-out": 1,
+      "cantrip-in": 1,
+      "cantrip-out": 1,
+      "affinity": 1
+    },
+    "balances": [
+      {
+        "add": "add-preparation",
+        "remove": "swap-out",
+        "net": 1
+      },
+      {
+        "add": "cantrip-in",
+        "remove": "cantrip-out",
+        "net": 0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "kief/kief-firelight-character.md",
+      "sha256": "1e8a42bbf81a9533526ea29001ff5d853fef027dd0ae408ce9b569b89891d4c4"
+    },
+    {
+      "path": "kief/rules-arbitration.md",
+      "sha256": "f7767c06728b8fb3e08fe4b0f6b17fa2962dc3da2a7fe71537b74bce3772352a"
+    },
+    {
+      "path": "kief/spell-reference.json",
+      "sha256": "b2520dd858ad848129c45f1d746d4c0be3333b476b9720d6a22cd58350230287"
+    },
+    {
+      "path": "kief/update-plan.md",
+      "sha256": "5310e5115fe9bfa426b1ca1607dba229cb54d65a9a91f31f31eda2f6833b08fb"
+    },
+    {
+      "path": "kief/findings.md",
+      "sha256": "293e7690c474ac65ac5dbf95f67a9752845fdf85b15727bf49646b0df2e786d7"
+    },
+    {
+      "path": "importers/kief.curated.json",
+      "sha256": "5c077201b9e0ed4360deff3c604ab82391b676faeb797ef7517ad1e36db9648d"
+    }
+  ]
+}

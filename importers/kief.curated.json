@@ -1,0 +1,182 @@
+{
+  "_about": "Hand-curated parts of Kief's trainer sheet that the ../kief markdown does not state in parseable form. The importer merges these with parsed values. Review whenever `npm run check:kief` reports drift.",
+  "id": "kief",
+  "summary": "124-year-old tea-merchant Forest Gnome Draconic Sorcerer with a silent miniature cow, Mr. Big. Control, scouting, mobility, fall rescue, and Counterspell; no healing.",
+  "campaign": {
+    "name": "Candy Land: Sugar & Shadow",
+    "tone": "Wit and whimsy inside a cursed, dark-fairytale kingdom. Creative spell use is encouraged; spamming one tactic is not."
+  },
+  "skills": [
+    { "name": "Arcana", "bonus": 2 },
+    { "name": "History", "bonus": 2 },
+    { "name": "Insight", "bonus": 3 },
+    { "name": "Persuasion", "bonus": 6 },
+    { "name": "Perception", "bonus": 0 },
+    { "name": "Investigation", "bonus": -1 },
+    { "name": "Stealth", "bonus": 2 }
+  ],
+  "traits": [
+    "Small Humanoid; Darkvision 60 ft.",
+    "Gnomish Cunning: advantage on Intelligence, Wisdom, and Charisma saving throws.",
+    "Passive Perception 10, Insight 13, Investigation 9.",
+    "No elemental damage resistance at level 5.",
+    "No proficiency in Investigation, Nature, or Survival: ask the party to cover route-finding and close searches.",
+    "Languages: Common, Draconic, Gnomish."
+  ],
+  "goals": [
+    "Be a dependable teammate: open with one useful control spell, then protect concentration.",
+    "Prevent damage and create openings for allies; keep an exit route and one Reaction available when possible.",
+    "Choose spells for a specific purpose instead of repeating one tactic every round.",
+    "Keep Mr. Big safe: agree on a safe job and an exit, and change plans when he refuses.",
+    "Everyone gets home."
+  ],
+  "partyGaps": [
+    "Kief has no healing magic; never imply tea restores HP.",
+    "No Investigation, Nature, or Survival proficiency.",
+    "No light source now that Light was swapped for Shape Water.",
+    "No Remove Curse; Detect Magic cannot read a curse's terms.",
+    "Party composition is not yet confirmed."
+  ],
+  "resources": [
+    { "id": "sorcery-points", "name": "Sorcery Points", "recharge": "long", "notes": "Font of Magic. Never exceed the maximum." },
+    { "id": "innate-sorcery", "name": "Innate Sorcery uses", "recharge": "long" },
+    { "id": "sorcerous-restoration", "name": "Sorcerous Restoration", "max": 1, "recharge": "long", "notes": "After a Short Rest, recover up to 2 spent SP once per Long Rest." },
+    { "id": "speak-with-animals-free", "name": "Free Speak with Animals", "max": 3, "recharge": "long", "notes": "Forest Gnome lineage casting." },
+    { "id": "find-familiar-free", "name": "Free Find Familiar", "max": 1, "recharge": "long", "notes": "Magic Initiate casting; still needs 10+ GP incense and the full casting time." }
+  ],
+  "freeUses": {
+    "spell.speak-with-animals": "speak-with-animals-free",
+    "spell.find-familiar": "find-familiar-free"
+  },
+  "rituals": ["spell.detect-magic", "spell.speak-with-animals", "spell.find-familiar"],
+  "spellLevels": {
+    "Chromatic Orb": 1, "Command": 1, "Alter Self": 2, "Dragon's Breath": 2,
+    "Fear": 3, "Fly": 3, "Speak with Animals": 1, "Find Familiar": 1
+  },
+  "pendingQuestionIds": {
+    "Careful Spell with Web": "pending.careful-web",
+    "Dragon's Breath on a familiar": "pending.dragons-breath-familiar",
+    "Targeting through familiar shared senses": "pending.shared-senses-targeting",
+    "Cosmetic cow form": "pending.cow-form"
+  },
+  "kit": [
+    { "id": "feature.innate-sorcery", "kind": "feature", "name": "Innate Sorcery", "casting": "bonus", "costs": [{ "resource": "innate-sorcery", "amount": 1 }], "source": "Sorcerer", "summary": "Bonus Action, 1 minute: Sorcerer spell save DC 15 instead of 14 and advantage on Sorcerer spell attacks (not +1 to hit). Not a spell, so a leveled Action spell can follow on the same turn." },
+    { "id": "feature.create-slot-1", "kind": "feature", "name": "Font of Magic: create 1st-level slot", "casting": "bonus", "costs": [{ "resource": "sorcery-points", "amount": 2 }], "grantsSlot": 1, "source": "Sorcerer", "summary": "Bonus Action: spend 2 SP to create a 1st-level slot. Created slots vanish at a Long Rest." },
+    { "id": "feature.create-slot-2", "kind": "feature", "name": "Font of Magic: create 2nd-level slot", "casting": "bonus", "costs": [{ "resource": "sorcery-points", "amount": 3 }], "grantsSlot": 2, "source": "Sorcerer", "summary": "Bonus Action: spend 3 SP to create a 2nd-level slot." },
+    { "id": "feature.create-slot-3", "kind": "feature", "name": "Font of Magic: create 3rd-level slot", "casting": "bonus", "costs": [{ "resource": "sorcery-points", "amount": 5 }], "grantsSlot": 3, "source": "Sorcerer", "summary": "Bonus Action: spend 5 SP to create a 3rd-level slot (highest creatable at level 5)." },
+    { "id": "feature.convert-slot-1", "kind": "feature", "name": "Font of Magic: convert 1st-level slot", "casting": "free", "spendsSlot": 1, "gains": { "resource": "sorcery-points", "amount": 1 }, "source": "Sorcerer", "summary": "No action: expend a 1st-level slot for 1 SP, never above the maximum." },
+    { "id": "feature.convert-slot-2", "kind": "feature", "name": "Font of Magic: convert 2nd-level slot", "casting": "free", "spendsSlot": 2, "gains": { "resource": "sorcery-points", "amount": 2 }, "source": "Sorcerer", "summary": "No action: expend a 2nd-level slot for 2 SP, never above the maximum." },
+    { "id": "feature.convert-slot-3", "kind": "feature", "name": "Font of Magic: convert 3rd-level slot", "casting": "free", "spendsSlot": 3, "gains": { "resource": "sorcery-points", "amount": 3 }, "source": "Sorcerer", "summary": "No action: expend a 3rd-level slot for 3 SP, never above the maximum." },
+    { "id": "feature.sorcerous-restoration", "kind": "feature", "name": "Sorcerous Restoration", "casting": "special", "costs": [{ "resource": "sorcerous-restoration", "amount": 1 }], "source": "Sorcerer", "summary": "At the end of a Short Rest, recover up to 2 spent SP; once per Long Rest. At full SP, leave it unused." },
+    { "id": "metamagic.careful", "kind": "metamagic", "name": "Careful Spell", "casting": "free", "costs": [{ "resource": "sorcery-points", "amount": 1 }], "source": "Sorcerer", "summary": "1 SP: up to 3 chosen creatures automatically succeed on the spell's save; if success halves damage they take none. Best on Fireball and Hypnotic Pattern. One Metamagic per spell." },
+    { "id": "metamagic.subtle", "kind": "metamagic", "name": "Subtle Spell", "casting": "free", "costs": [{ "resource": "sorcery-points", "amount": 1 }], "source": "Sorcerer", "summary": "1 SP: no Verbal, Somatic, or unpriced unconsumed Material components. Removes Counterspell's trigger when no components remain; visible effects can still give it away." },
+    { "id": "feature.familiar-senses", "kind": "feature", "name": "See and hear through Mr. Big", "casting": "bonus", "source": "Find Familiar (provisional)", "summary": "Bonus Action: see and hear through Mr. Big until the start of Kief's next turn, keeping Kief's own senses. Provisional 2024 mechanic under the DM's familiar override. Does not move a spell's origin." },
+    { "id": "action.attack", "kind": "action", "name": "Attack (weapon)", "casting": "action", "source": "Rules", "summary": "Simple weapon attack. Strength 8 / Dex 14; rarely better than a cantrip." },
+    { "id": "action.dash", "kind": "action", "name": "Dash", "casting": "action", "source": "Rules", "summary": "Extra movement equal to Speed (30 ft) this turn." },
+    { "id": "action.disengage", "kind": "action", "name": "Disengage", "casting": "action", "source": "Rules", "summary": "Movement does not provoke Opportunity Attacks this turn." },
+    { "id": "action.dodge", "kind": "action", "name": "Dodge", "casting": "action", "source": "Rules", "summary": "Attacks against you have disadvantage and you have advantage on Dex saves until your next turn; helps hold concentration by avoiding hits." },
+    { "id": "action.help", "kind": "action", "name": "Help", "casting": "action", "source": "Rules", "summary": "Give an ally advantage on their next ability check or attack against an enemy within 5 ft of you." },
+    { "id": "action.hide", "kind": "action", "name": "Hide", "casting": "action", "source": "Rules", "summary": "DC 15 Stealth check while out of sight; Kief has Stealth +2." },
+    { "id": "action.ready", "kind": "action", "name": "Ready", "casting": "action", "source": "Rules", "summary": "Prepare an action or spell for a trigger, using your Reaction. A readied spell needs concentration until released and spends its slot even if never released." },
+    { "id": "action.search", "kind": "action", "name": "Search", "casting": "action", "source": "Rules", "summary": "Wisdom check (Perception, Insight, Medicine, Survival) to find something." },
+    { "id": "action.study", "kind": "action", "name": "Study", "casting": "action", "source": "Rules", "summary": "Intelligence check (Arcana, History, Investigation, Nature, Religion) to recall or work out something." },
+    { "id": "action.influence", "kind": "action", "name": "Influence", "casting": "action", "source": "Rules", "summary": "Charisma or Wisdom check to sway a creature's attitude; Persuasion +6 is Kief's strongest social tool." },
+    { "id": "action.talk", "kind": "action", "name": "Speak to the party", "casting": "free", "source": "Rules", "summary": "Brief communication on your turn: call targets, warn allies, or ask who wants Fly or Invisibility." },
+    { "id": "companion.mr-big.dash", "kind": "companion", "companion": "mr-big", "name": "Mr. Big: Dash or move", "casting": "action", "source": "Mr. Big", "summary": "Mr. Big moves on his own initiative; Speed 40 ft, climb 40 ft." },
+    { "id": "companion.mr-big.hide", "kind": "companion", "companion": "mr-big", "name": "Mr. Big: Hide or scout", "casting": "action", "source": "Mr. Big", "summary": "Stealth +4, Perception +3, Darkvision 60 ft. Scouts and reports telepathically within 100 ft (provisional)." },
+    { "id": "companion.mr-big.help", "kind": "companion", "companion": "mr-big", "name": "Mr. Big: Help", "casting": "action", "source": "Mr. Big", "summary": "Gives an ally advantage, but must be within 5 ft of the enemy; with 2 HP he is badly exposed." },
+    { "id": "companion.mr-big.dodge", "kind": "companion", "companion": "mr-big", "name": "Mr. Big: Dodge or retreat", "casting": "action", "source": "Mr. Big", "summary": "Keep him alive; he will not sacrifice himself on command and his death harms Kief." },
+    { "id": "companion.mr-big.deliver-touch", "kind": "companion", "companion": "mr-big", "name": "Mr. Big: deliver a touch spell", "casting": "reaction", "source": "Mr. Big (provisional)", "summary": "Mr. Big's Reaction delivers Kief's touch spell (Fly, Invisibility, Dragon's Breath, Mending) within 100 ft of Kief and 5 ft of the target. Kief pays the costs. Provisional pending the DM's familiar ruling." }
+  ],
+  "companions": [
+    {
+      "id": "mr-big",
+      "name": "Mr. Big",
+      "summary": "A tiny, entirely silent cow familiar. A real, intelligent companion: if he dies he is gone, his death harms Kief, and he will not sacrifice himself on command.",
+      "notes": [
+        "Cannot attack. Rolls his own initiative. Can Dodge, Dash, Disengage, Hide, and Help.",
+        "Cow appearance adds no attacks, size, carrying strength, or weight.",
+        "Signals: sit = hold; circle = fall back; stare = look here; lie down = danger/freeze; return = abort."
+      ]
+    }
+  ],
+  "rulingTriggers": {
+    "pending.careful-web": [["metamagic.careful", "spell.web"]],
+    "pending.dragons-breath-familiar": [["spell.dragons-breath", "companion.mr-big.deliver-touch"]],
+    "pending.shared-senses-targeting": [["feature.familiar-senses", "spell.fireball"], ["feature.familiar-senses", "spell.web"], ["feature.familiar-senses", "spell.hypnotic-pattern"], ["feature.familiar-senses", "spell.command"], ["feature.familiar-senses", "spell.fear"], ["feature.familiar-senses", "spell.counterspell"]],
+    "pending.familiar-mechanics": [["companion.mr-big.deliver-touch"]],
+    "pending.chromatic-orb-diamond": [["spell.chromatic-orb"]],
+    "pending.find-familiar-summoning": [["spell.find-familiar"]],
+    "confirmed.shape-water-liquids": [["cantrip.shape-water"]]
+  },
+  "extraRulings": [
+    { "id": "pending.chromatic-orb-diamond", "topic": "Chromatic Orb diamond", "status": "pending", "text": "Chromatic Orb needs a diamond worth at least 50 GP. Ownership depends on the new campaign's gear allowance, which is not confirmed." },
+    { "id": "pending.find-familiar-summoning", "topic": "Summoning Mr. Big", "status": "pending", "text": "Find Familiar needs 1 hour (70 minutes as a ritual) and consumes 10+ GP of incense, even with the free casting. First-session summoning and components are not confirmed." },
+    { "id": "pending.starting-gear", "topic": "Starting gear", "status": "pending", "text": "Gold, inventory, potions, the wand, and the diamond are historical, not confirmed for Candy Land. Do not count on items." }
+  ],
+  "nextLevel": {
+    "rules": [
+      "At a Sorcerer level-up, replace at most one class preparation and one Sorcerer cantrip.",
+      "Level 6 adds a tenth class preparation from the Sorcerer list (levels 1–3); it may not duplicate an always-prepared spell.",
+      "Cantrip count stays the same at level 6, so a new cantrip replaces an old one.",
+      "Shape Water is not on the 2024 Sorcerer list: once swapped out it cannot come back through this feature.",
+      "Elemental Affinity: choose acid, cold, fire, lightning, or poison; the intended choice is fire.",
+      "Spell availability from other books still needs the DM's approval."
+    ],
+    "addPreparation": [
+      ["Slow", 3, "Wisdom save; up to six creatures lose speed, AC, Dex saves, and actions. Selective control that is neither charm nor fear."],
+      ["Haste", 3, "Concentration buff on one ally: double speed, +2 AC, an extra limited action; lethargy when it ends."],
+      ["Dispel Magic", 3, "End spells on a creature, object, or area; core curse-adjacent utility, though it does not read a curse."],
+      ["Sleet Storm", 3, "Concentration area: difficult terrain, heavy obscurement, Dex saves to stay standing, breaks concentration."],
+      ["Stinking Cloud", 3, "Concentration area: Con save or lose the action; heavily obscured."],
+      ["Lightning Bolt", 3, "100-foot line, 8d6 lightning, Dex save half."],
+      ["Major Image", 3, "Concentration illusion with sound, smell, and temperature; a whimsy-friendly problem solver."],
+      ["Tongues", 3, "Understand and be understood in any spoken language for an hour."],
+      ["Gaseous Form", 3, "Turn a willing creature into mist to slip through gaps."],
+      ["Blink", 3, "Self: 50% chance each turn to vanish to the Ethereal Plane."],
+      ["Water Breathing", 3, "Ritual; up to ten creatures breathe underwater for 24 hours."],
+      ["Hold Person", 2, "Concentration, Wisdom save: one Humanoid is Paralyzed."],
+      ["Suggestion", 2, "Concentration, Wisdom save: a reasonable course of action is followed."],
+      ["Mirror Image", 2, "Three illusory duplicates absorb attacks; no concentration."],
+      ["Blur", 2, "Concentration self buff: attackers have disadvantage."],
+      ["Shatter", 2, "10-foot sphere, 3d8 thunder, Con save half."],
+      ["Scorching Ray", 2, "Three rays, 2d6 fire each, spell attacks."],
+      ["Darkness", 2, "Concentration 15-foot sphere of magical darkness."],
+      ["Levitate", 2, "Concentration, raise one creature or object up to 20 feet."],
+      ["See Invisibility", 2, "See invisible creatures and objects for an hour."],
+      ["Spider Climb", 2, "Concentration, one creature climbs walls and ceilings."],
+      ["Enlarge/Reduce", 2, "Concentration, grow or shrink a creature or object."],
+      ["Sleep", 1, "Concentration, Wisdom save in a 5-foot-radius sphere: Incapacitated, then Unconscious."],
+      ["Silent Image", 1, "Concentration visual illusion up to a 15-foot cube."],
+      ["Fog Cloud", 1, "Concentration 20-foot-radius heavily obscured sphere."],
+      ["Charm Person", 1, "Wisdom save: one Humanoid is Charmed for an hour."],
+      ["Mage Armor", 1, "Not useful: Draconic Resilience already sets AC 15."],
+      ["Magic Missile", 1, "Three automatic-hit darts of 1d4+1 force."],
+      ["Disguise Self", 1, "Change your appearance for an hour."],
+      ["Comprehend Languages", 1, "Ritual; understand any spoken or written language."],
+      ["Expeditious Retreat", 1, "Concentration: Dash as a Bonus Action."],
+      ["Thunderwave", 1, "15-foot cube, 2d8 thunder and push 10 feet, Con save."]
+    ],
+    "cantripIn": [
+      ["Light", "Touch an object to shed bright light; covers the party's light gap."],
+      ["Mind Sliver", "Int save, 1d6+ psychic and −1d4 on the next save. The DM warned against spamming it."],
+      ["Message", "Whisper to a creature within 120 feet; quiet coordination."],
+      ["Sorcerous Burst", "Ranged spell attack, d8s of a chosen element that can explode further."],
+      ["Friends", "Advantage on Charisma checks against one creature, which knows afterward."],
+      ["Dancing Lights", "Concentration, up to four moving lights."],
+      ["Thunderclap", "5-foot burst, Con save, thunder damage."],
+      ["Shocking Grasp", "Melee spell attack; target can't take Reactions."],
+      ["Chill Touch", "Melee spell attack; necrotic damage, no healing until your next turn."],
+      ["Blade Ward", "Concentration: attackers subtract 1d4."],
+      ["True Strike", "Attack with a weapon using your spellcasting ability."]
+    ],
+    "affinity": ["Acid", "Cold", "Fire", "Lightning", "Poison"]
+  },
+  "expected": [
+    "| Class | Sorcerer 5 — Draconic Sorcery (2024) |",
+    "| Species / background | Forest Gnome / Sage |",
+    "Careful Spell (1 SP)",
+    "Subtle Spell (1 SP)",
+    "Mr. Big"
+  ]
+}
