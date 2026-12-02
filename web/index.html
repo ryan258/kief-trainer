@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="D&amp;D 5.5e turn, tactics, and character trainer grounded in your sheet and DM rulings.">
+  <title>Character Trainer — D&amp;D 5.5e</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a href="#pageHeading" class="skip-link visually-hidden">Skip to drill</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-row">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">⚔</span>
+          <span>
+            <strong>Character Trainer</strong>
+            <small>D&amp;D 5.5e tactics &amp; voice</small>
+          </span>
+        </a>
+        <div class="character-picker">
+          <label for="characterSelect">Character</label>
+          <select id="characterSelect"></select>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="quiet" id="modelBtn">Model</button>
+        <button type="button" class="quiet" id="sheetBtn">Sheet</button>
+        <button type="button" class="quiet" id="textSizeBtn" aria-pressed="false">Large text</button>
+        <button type="button" class="quiet" id="dataBtn">Data</button>
+      </div>
+    </header>
+
+    <nav class="topic-bar" aria-label="Practice topics" id="topicNav"></nav>
+
+    <main id="main" class="workspace">
+      <div class="stage-head">
+        <div>
+          <p class="kicker" id="characterMeta">Loading character…</p>
+          <h1 id="pageHeading" tabindex="-1">Character Trainer</h1>
+        </div>
+        <div class="stage-tools">
+          <button type="button" class="quiet" id="listenBtn" aria-pressed="false" disabled>Listen (L)</button>
+          <button type="button" class="quiet" id="voiceBtn" aria-pressed="false" disabled>Voice (V)</button>
+        </div>
+      </div>
+
+      <section id="stage" aria-label="Training drill"></section>
+    </main>
+
+    <footer class="app-footer">
+      <span id="saveStatus">Saved locally in this browser.</span>
+      <span class="shortcut-legend">Keys: A–D answer · L listen · V voice · R retry · Enter next</span>
+    </footer>
+  </div>
+
+  <dialog id="modal" closedby="any" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h1 id="modalTitle" class="modal-title">Details</h1>
+      <button type="button" id="closeModal" class="icon-button" aria-label="Close dialog">×</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="alertLive" role="alert" class="visually-hidden"></div>
+</body>
+</html>
