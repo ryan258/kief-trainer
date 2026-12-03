@@ -21,8 +21,9 @@ npm run dev
 - **Character development:**
   - **In character:** Graded against the sheet's personality traits, ideals, bonds, flaws, and voice.
   - **Level-up:** Graded against the sheet's goals and party gaps, and rules-checked against `nextLevel` limits and balances.
+- **Visual system diagrams & scannable drills:** Character-driven system diagrams for every topic (inline on landing, via the header **Systems** tabbed modal, and via the collapsible live **System map** drawer during drills), live HP/slot/resource **Situation board**, **Move breakdown** chips on options and feedback, and a tabbed **Sheet & rulings** modal with grouped kit cards and rulings accordions.
 - **Weak-skill tracking:** Results save per character in `localStorage` (`trainer.v1`) as an append-only event log with JSON export/import and corrupt-save recovery (`trainer.v1.recovery`). Use **Review my weak spots** to target topics with low recent scores.
-- **Controls:** `A`–`C` to pick an option, `D` to write your own answer, `L` to listen (read aloud), `V` for voice input (confirm choices before sending), `R` to retry, `Enter` for the next drill.
+- **Controls & Listen voice:** `A`–`C` to pick an option, `D` to write your own answer, `L` to listen (uses OpenRouter `heygen/heygen-voice-1-turbo:free` across 24 selectable voices via **Voice**, with offline Browser speech fallback), `V` to speak an answer (confirm choices before sending), `M` to toggle the live system map during a drill, `R` to retry, `Enter` for the next drill. Optional `OPENROUTER_VOICE_API_KEY` overrides `OPENROUTER_API_KEY` for audio requests.
 
 ## Rules & DM-call safety
 

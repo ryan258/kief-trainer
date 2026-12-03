@@ -11,7 +11,7 @@ Production-quality personal tool: local, single-user, zero external dependencies
 - `npm run validate` — verify `dist/server/index.js` ESM bundle, deploy guard, and `wrangler.jsonc`
 
 ## Bundler rules
-- `scripts/build.mjs` concatenates `worker/*.js` into `dist/server/index.js` and `web/{save,voice,app}.js` into `CLIENT`.
+- `scripts/build.mjs` concatenates `worker/*.js` into `dist/server/index.js` and `web/{save,voice,diagrams,app}.js` into `CLIENT`.
 - Keep top-level identifiers unique across all `worker/*.js` files and across all `web/*.js` files.
 - Never import `node:*` inside `worker/` (except `worker/schema.js`, which runs only at build/import time).
 - Do not deploy or commit unless explicitly asked.

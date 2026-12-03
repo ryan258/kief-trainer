@@ -21,7 +21,7 @@ Create `characters/<id>/character.json` matching [schema/character.schema.json](
 - **Level-up (`nextLevel`, optional):** Define `level` (`character.level + 1`), `gains`, `rules`, `choices` (`levelup.*` IDs), `limits` (max picks per `kind`), and optional `balances` (`add` minus `remove` bounds).
 - **Sources (`sources`):** `[]` for hand-authored sheets, or `{ path, sha256 }` records for imported characters.
 
-## 2. Topic filtering is automatic
+## 2. Topic filtering & visual diagrams are automatic
 
 `worker/topics.js` shows topics dynamically per character:
 - `concentration` appears only if `kit` has at least one `concentration: true` entry.
@@ -29,6 +29,10 @@ Create `characters/<id>/character.json` matching [schema/character.schema.json](
 - `resources` appears only if `spellcasting` is present or `resources.length > 0`.
 - `companion` appears only if `companions.length > 0`.
 - `level-up` appears only if `nextLevel` is present.
+
+`web/diagrams.js` also generates all topic system diagrams, live HP/slot/resource situation boards, move-flow chips, and grouped **Sheet** kit cards directly from `character.json` (and handles non-casters and companion-less characters gracefully). Two optional text conventions enrich those layouts:
+- Include `Job: ...` and `Caution: ...` in `kit[].summary` so **Sheet** kit cards and reaction/metamagic diagrams highlight tactical purpose and warnings separately from mechanics.
+- Include a `Signals: <cue>=<meaning>; ...` entry in `companions[].notes` to render a silent-signal grid in the companion diagram.
 
 ## 3. Validate and build
 
