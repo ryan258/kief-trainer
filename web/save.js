@@ -12,6 +12,7 @@ export function emptyStore(defaultCharacterId = 'kief') {
     activeCharacterId: defaultCharacterId,
     prefs: {
       model: '',
+      voice: 'nadine',
       largeText: false
     },
     characters: {}
@@ -50,6 +51,7 @@ export function cleanStore(raw, validCharacterIds, validTagIds) {
     : (validCharacterIds?.[0] || 'kief');
   const prefs = {
     model: typeof raw.prefs?.model === 'string' ? raw.prefs.model.slice(0, 120) : '',
+    voice: typeof raw.prefs?.voice === 'string' ? raw.prefs.voice.slice(0, 40) : '',
     largeText: raw.prefs?.largeText === true
   };
   const characters = {};

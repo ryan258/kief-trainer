@@ -61,9 +61,11 @@ test('loadStoreSafe preserves corrupt JSON in recovery slot and backup export/im
   assert.equal(storage.getItem(RECOVERY_KEY), '{not valid json');
 
   let store = appendEvent(loaded.store, 'kief', { topicId: 'social', drillTitle: 'Tea talk', skillTags: ['social.persuasion-and-insight'], answerKind: 'A', quality: 'best', retry: false });
+  store.prefs.voice = 'bram';
   const json = exportBackup(store, loaded.recoveryRaw);
   const restored = importBackup(json, ['kief'], VALID_TAGS);
   assert.equal(restored.characters.kief.events.length, 1);
+  assert.equal(restored.prefs.voice, 'bram');
 });
 
 test('parseVoiceTranscript separates A-D choices from spoken custom answers', () => {

@@ -39,11 +39,12 @@ const workerModules = ['topics', 'models', 'openrouter', 'characters', 'validate
 const workerSources = await Promise.all(workerModules.map(name => readFile(new URL(`worker/${name}.js`, root), 'utf8')));
 const workerIndex = await readFile(new URL('worker/index.js', root), 'utf8');
 
-const [html, css, saveClient, voiceClient, appClient] = await Promise.all([
+const [html, css, saveClient, voiceClient, diagramsClient, appClient] = await Promise.all([
   readFile(new URL('web/index.html', root), 'utf8'),
   readFile(new URL('web/style.css', root), 'utf8'),
   readFile(new URL('web/save.js', root), 'utf8'),
   readFile(new URL('web/voice.js', root), 'utf8'),
+  readFile(new URL('web/diagrams.js', root), 'utf8'),
   readFile(new URL('web/app.js', root), 'utf8')
 ]);
 
@@ -52,6 +53,7 @@ const localImportRegex = /^import\s+\{[\s\S]*?\}\s+from\s+'\.\/[a-z]+\.js';\r?\n
 const clientBundle =
   saveClient.replaceAll('export ', '') + '\n' +
   voiceClient.replaceAll('export ', '') + '\n' +
+  diagramsClient.replaceAll('export ', '') + '\n' +
   appClient.replace(localImportRegex, '');
 
 const bundledWorker =
