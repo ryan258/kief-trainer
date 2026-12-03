@@ -90,8 +90,8 @@ Return:
 - dmCall: if "dm-call" or touching a pending ruling, state clearly what to ask the DM; otherwise "".
 - usedAbilities: exact IDs from the sheet (${drill.topicId === 'level-up' ? 'nextLevel.choices' : 'kit'}) that the player's answer proposes using.
 - quote: a short phrase copied VERBATIM from the player's answer.
-- feedback: 2–3 clear, constructive sentences explaining why this works or where it misses.
-- repair: a concrete improved alternative if not "best" (or "" if "best").
+- feedback: 2 short, scannable sentences (under 40 words total) leading with the key rule or tactical takeaway.
+- repair: 1 short concrete alternative under 22 words if not "best" (or "" if "best").
 - legalityNote: any legality or resource error if the answer tries something the sheet cannot afford or rules disallow; otherwise "".
 - skillTag: the single most relevant tag from ${drill.skillTags.join(', ')}.
 

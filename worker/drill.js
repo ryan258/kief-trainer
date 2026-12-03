@@ -99,7 +99,11 @@ Rules to enforce strictly:
 4. ${topicRules}
 5. Check \`rulings\`: if any option uses a combination matching a \`pending\` ruling's \`triggers\`, you MUST explain the open DM question in \`dmCall\` (for that option or the drill). Never treat a pending ruling as confirmed approval.
 6. Keep \`skillTags\` to 1–3 IDs from this topic's tags: ${topic.tags.map(t => `${t.id} (${t.label})`).join(', ')}.
-7. Keep scenarios vivid, concise (2–4 sentences), and grounded in the campaign tone (${character.campaign.name}: ${character.campaign.tone}). Do not output markdown or HTML.`;
+7. Keep every field crisp and scannable (no walls of text, no markdown or HTML), grounded in the campaign tone (${character.campaign.name}: ${character.campaign.tone}):
+   - \`scenario\`: 2–3 short punchy sentences (35–55 words max) stating immediate tactical positions and stakes.
+   - \`question\`: 1 direct question under 14 words.
+   - \`options[].label\`: 2–5 words; \`options[].text\`: 1 short sentence under 20 words.
+   - \`options[].explanation\`: 1–2 crisp sentences under 35 words leading with the mechanical rule; \`options[].repair\`: 1 short actionable sentence under 20 words (or "" for \`best\`).`;
 
   const userPayload = {
     topic: { id: topic.id, name: topic.name, description: topic.description, tags: topic.tags },
