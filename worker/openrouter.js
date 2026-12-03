@@ -1,7 +1,37 @@
 export const DEFAULT_MODEL = 'google/gemini-3-flash-preview';
-export const DRILL_TOKEN_LIMIT = 4500;
-export const GRADE_TOKEN_LIMIT = 3000;
+export const SPEECH_MODEL = 'heygen/heygen-voice-1-turbo:free';
+export const DRILL_TOKEN_LIMIT = 16000;
+export const GRADE_TOKEN_LIMIT = 12000;
 export const SERVER_KEY_LIMIT = { requests: 60, windowMs: 10 * 60 * 1000 };
+
+export const SPEECH_VOICES = [
+  { id: 'nadine', name: 'Nadine' },
+  { id: 'tabitha', name: 'Tabitha' },
+  { id: 'bram', name: 'Bram' },
+  { id: 'gareth', name: 'Gareth' },
+  { id: 'noelle', name: 'Noelle' },
+  { id: 'meredith', name: 'Meredith' },
+  { id: 'sabrina', name: 'Sabrina' },
+  { id: 'lucian', name: 'Lucian' },
+  { id: 'weston', name: 'Weston' },
+  { id: 'vincent', name: 'Vincent' },
+  { id: 'soren', name: 'Soren' },
+  { id: 'elowen', name: 'Elowen' },
+  { id: 'jocelyn', name: 'Jocelyn' },
+  { id: 'marielle', name: 'Marielle' },
+  { id: 'corinne', name: 'Corinne' },
+  { id: 'kieran', name: 'Kieran' },
+  { id: 'hugh', name: 'Hugh' },
+  { id: 'ewan', name: 'Ewan' },
+  { id: 'jonah', name: 'Jonah' },
+  { id: 'iona', name: 'Iona' },
+  { id: 'cecily', name: 'Cecily' },
+  { id: 'simon', name: 'Simon' },
+  { id: 'felicity', name: 'Felicity' },
+  { id: 'rory', name: 'Rory' }
+];
+
+export const serverVoiceKey = (env = {}) => env.OPENROUTER_VOICE_API_KEY?.trim() || env.OPENROUTER_API_KEY?.trim() || '';
 
 export class TrainerError extends Error {
   constructor(message, status, code) {
@@ -87,6 +117,42 @@ export async function resolveAI(request, env = {}, body = {}) {
   return { key, model };
 }
 
+export async function resolveSpeechKey(request, env = {}) {
+  assertAccessAllowed(request, env);
+  const tabKey = request.headers.get('x-openrouter-key')?.trim();
+  const key = tabKey || serverVoiceKey(env);
+  if (!key) throw new TrainerError('Add an OpenRouter API key in Model settings to hear HeyGen voices.', 503, 'missing_key');
+  if (key.length > 512 || /[\r\n]/.test(key)) throw new TrainerError('That OpenRouter key is not valid.', 400, 'invalid_key');
+  if (!tabKey) {
+    if (request.headers.get('origin') !== new URL(request.url).origin) {
+      throw new TrainerError('Open the trainer directly to use the server’s OpenRouter voice key.', 403, 'origin_forbidden');
+    }
+    if (!await allowServerKey(request, env)) {
+      throw new TrainerError('Shared AI allowance reached for now. Wait a few minutes or add your own OpenRouter key under Model.', 429, 'rate_limited');
+    }
+  }
+  return key;
+}
+
+export function wavFromPcm(pcm) {
+  const wav = new Uint8Array(44 + pcm.length);
+  const header = new DataView(wav.buffer);
+  wav.set(new TextEncoder().encode('RIFF'), 0);
+  wav.set(new TextEncoder().encode('WAVEfmt '), 8);
+  wav.set(new TextEncoder().encode('data'), 36);
+  header.setUint32(4, wav.length - 8, true);
+  header.setUint32(16, 16, true);
+  header.setUint16(20, 1, true); // PCM
+  header.setUint16(22, 1, true); // mono
+  header.setUint32(24, 44100, true);
+  header.setUint32(28, 88200, true);
+  header.setUint16(32, 2, true);
+  header.setUint16(34, 16, true);
+  header.setUint32(40, pcm.length, true);
+  wav.set(pcm, 44);
+  return wav;
+}
+
 function openRouterFailure(status) {
   const message = status === 401 || status === 403
     ? 'OpenRouter did not accept that key or model access. Check your OpenRouter settings.'
@@ -101,7 +167,7 @@ function openRouterFailure(status) {
 export async function structuredCompletion(request, { key, model }, messages, name, schema, maxTokens) {
   const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
-    signal: AbortSignal.timeout(55000),
+    signal: AbortSignal.timeout(90000),
     headers: {
       Authorization: `Bearer ${key}`,
       'Content-Type': 'application/json',

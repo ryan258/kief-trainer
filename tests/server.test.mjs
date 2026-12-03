@@ -36,6 +36,7 @@ function validMockDrill() {
 test('Bundled Worker serves valid HTML, CSS, JS, and /api/config', async () => {
   const htmlRes = await worker.fetch(new Request(`${ORIGIN}/`), {});
   assert.equal(htmlRes.status, 200);
+  assert.match(htmlRes.headers.get('content-security-policy') || '', /media-src 'self' blob:/);
   const htmlText = await htmlRes.text();
   assert.match(htmlText, /Character Trainer/);
   assert.equal(/\bstyle="/.test(htmlText), false, 'HTML must not contain inline style attributes under strict CSP');
@@ -52,6 +53,8 @@ test('Bundled Worker serves valid HTML, CSS, JS, and /api/config', async () => {
   const cfgRes = await worker.fetch(new Request(`${ORIGIN}/api/config`), {});
   const cfg = await cfgRes.json();
   assert.equal(cfg.defaultCharacterId, 'kief');
+  assert.equal(cfg.speechVoices.length, 24);
+  assert.equal(cfg.defaultVoice, 'nadine');
   assert.equal(CHARACTERS.length >= 1, true);
 });
 
@@ -127,6 +130,54 @@ test('Mocked OpenRouter handles drill success, model allowlist, and upstream fai
       body: JSON.stringify({ characterId: 'kief', topicId: 'action-economy' })
     }), { LOCAL_DEV: 'true', OPENROUTER_API_KEY: 'sk-test' });
     assert.equal(badJsonRes.status, 502);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('POST /api/speech wraps HeyGen PCM into WAV, enforces deploy guard, and handles failures', async () => {
+  const realFetch = globalThis.fetch;
+  try {
+    const speechReq = (body, headers = { origin: ORIGIN }) => new Request(`${ORIGIN}/api/speech`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...headers },
+      body: JSON.stringify(body)
+    });
+
+    const locked = await worker.fetch(speechReq({ text: 'Hello', voice: 'nadine' }), { OPENROUTER_API_KEY: 'sk-test' });
+    assert.equal(locked.status, 403);
+    assert.equal((await locked.json()).code, 'access_not_configured');
+
+    const badVoice = await worker.fetch(speechReq({ text: 'Hello', voice: 'unknown' }), { LOCAL_DEV: 'true', OPENROUTER_API_KEY: 'sk-test' });
+    assert.equal(badVoice.status, 400);
+
+    const cross = await worker.fetch(speechReq({ text: 'Hello', voice: 'nadine' }, { origin: 'https://evil.example' }), { LOCAL_DEV: 'true', OPENROUTER_API_KEY: 'sk-test' });
+    assert.equal(cross.status, 403);
+
+    const pcmBytes = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);
+    let seenPayload;
+    globalThis.fetch = async (_url, init) => {
+      seenPayload = JSON.parse(init.body);
+      return new Response(pcmBytes, { status: 200, headers: { 'content-type': 'audio/pcm' } });
+    };
+    const okRes = await worker.fetch(speechReq({ text: 'Kief checks the teacup.', voice: 'bram' }), { LOCAL_DEV: 'true', OPENROUTER_API_KEY: 'sk-test' });
+    assert.equal(okRes.status, 200);
+    assert.equal(okRes.headers.get('content-type'), 'audio/wav');
+    assert.equal(seenPayload.model, 'heygen/heygen-voice-1-turbo:free');
+    assert.equal(seenPayload.voice, 'bram');
+    assert.equal(seenPayload.response_format, 'pcm');
+    const wav = new Uint8Array(await okRes.arrayBuffer());
+    assert.equal(wav.length, 44 + pcmBytes.length);
+    assert.equal(new TextDecoder().decode(wav.slice(0, 4)), 'RIFF');
+    assert.equal(new TextDecoder().decode(wav.slice(8, 12)), 'WAVE');
+
+    globalThis.fetch = async () => new Response('rate limit', { status: 429 });
+    const rateRes = await worker.fetch(speechReq({ text: 'Hello', voice: 'nadine' }), { LOCAL_DEV: 'true', OPENROUTER_API_KEY: 'sk-test' });
+    assert.equal(rateRes.status, 429);
+
+    globalThis.fetch = async () => new Response('unauthorized', { status: 401 });
+    const authRes = await worker.fetch(speechReq({ text: 'Hello', voice: 'nadine' }), { LOCAL_DEV: 'true', OPENROUTER_API_KEY: 'sk-test' });
+    assert.equal(authRes.status, 502);
   } finally {
     globalThis.fetch = realFetch;
   }

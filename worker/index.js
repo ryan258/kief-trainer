@@ -1,6 +1,6 @@
 import { TOPICS, topicsForCharacter, topicById, allSkillTags } from './topics.js';
 import { getModelCatalog } from './models.js';
-import { DEFAULT_MODEL, GRADE_TOKEN_LIMIT, TrainerError, resolveAI, structuredCompletion } from './openrouter.js';
+import { DEFAULT_MODEL, SPEECH_MODEL, SPEECH_VOICES, GRADE_TOKEN_LIMIT, TrainerError, serverVoiceKey, resolveAI, resolveSpeechKey, structuredCompletion, wavFromPcm } from './openrouter.js';
 import { findCharacter, characterForClient } from './characters.js';
 import { generateDrill } from './drill.js';
 import { parseGradeRequest, gradeJsonSchema, gradeMessages, cleanGradeResult } from './grade.js';
@@ -10,7 +10,7 @@ const securityHeaders = {
   'cache-control': 'no-store',
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'no-referrer',
-  'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'"
+  'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'self'"
 };
 
 function jsonResponse(data, status = 200) {
@@ -104,6 +104,53 @@ async function handleGrade(request, env) {
   return jsonResponse(cleanGradeResult(result, parsed.character, parsed.drill, parsed.answer));
 }
 
+async function handleSpeech(request, env) {
+  const body = await readJsonBody(request, 12000);
+  const input = typeof body?.text === 'string' ? body.text.trim() : '';
+  if (!input || input.length > 2400) {
+    throw new TrainerError('Choose text of 1 to 2,400 characters to speak.', 400, 'invalid_speech_text');
+  }
+  const voice = body.voice === undefined ? SPEECH_VOICES[0].id : body.voice;
+  if (!SPEECH_VOICES.some(option => option.id === voice)) {
+    throw new TrainerError('Choose one of the available voices.', 400, 'invalid_voice');
+  }
+  const key = await resolveSpeechKey(request, env);
+  const unavailable = new TrainerError('The free HeyGen voice is unavailable right now. Try Listen again later or switch to Browser speech.', 502, 'speech_unavailable');
+  try {
+    const origin = new URL(request.url).origin;
+    const upstream = await fetch('https://openrouter.ai/api/v1/audio/speech', {
+      method: 'POST',
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(45000)]),
+      headers: {
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json',
+        'HTTP-Referer': origin,
+        'X-Title': 'Character Trainer'
+      },
+      body: JSON.stringify({
+        model: SPEECH_MODEL,
+        voice,
+        input,
+        response_format: 'pcm',
+        provider: { only: ['heygen'], allow_fallbacks: false }
+      })
+    });
+    if (upstream.status === 401 || upstream.status === 403) {
+      throw new TrainerError('OpenRouter did not accept that key or allow voice access. Check OpenRouter settings.', 502, 'upstream_error');
+    }
+    if (upstream.status === 429) {
+      throw new TrainerError('The free voice hit its request limit. Try again later or switch to Browser speech.', 429, 'rate_limited');
+    }
+    if (!upstream.ok || !upstream.headers.get('content-type')?.startsWith('audio/pcm')) throw unavailable;
+    const pcm = await readBoundedPayload(upstream, 20 * 1024 * 1024, unavailable);
+    if (!pcm.length || pcm.length % 2) throw unavailable;
+    return assetResponse(wavFromPcm(pcm), 'audio/wav');
+  } catch (error) {
+    if (error?.userFacing) throw error;
+    throw unavailable;
+  }
+}
+
 function buildConfig(env) {
   const defaultCharacterId = CHARACTERS.some(c => c.id === 'kief') ? 'kief' : (CHARACTERS[0]?.id || '');
   const topicsByCharacter = Object.fromEntries(CHARACTERS.map(c => [c.id, topicsForCharacter(c)]));
@@ -114,6 +161,9 @@ function buildConfig(env) {
     allTopics: TOPICS.map(({ available, ...rest }) => rest),
     skillTags: allSkillTags(),
     aiConfigured: Boolean(env.OPENROUTER_API_KEY?.trim()),
+    voiceConfigured: Boolean(serverVoiceKey(env)),
+    speechVoices: SPEECH_VOICES,
+    defaultVoice: SPEECH_VOICES[0].id,
     accessMode: env.LOCAL_DEV === 'true' ? 'local' : (env.ACCESS_MODE?.trim() || 'locked'),
     defaultModel: env.OPENROUTER_MODEL || DEFAULT_MODEL
   };
@@ -139,6 +189,7 @@ export default {
       }
       if (path === '/api/drill' && request.method === 'POST') return await handleDrill(request, env);
       if (path === '/api/grade' && request.method === 'POST') return await handleGrade(request, env);
+      if (path === '/api/speech' && request.method === 'POST') return await handleSpeech(request, env);
       return jsonResponse({ error: 'Not found' }, 404);
     } catch (error) {
       if (!error?.userFacing && error?.name !== 'TimeoutError') console.error('Trainer request failed', error);
